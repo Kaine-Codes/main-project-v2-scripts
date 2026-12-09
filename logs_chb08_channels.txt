@@ -1,0 +1,189 @@
+Seizure files (5): ['chb08_02.edf', 'chb08_05.edf', 'chb08_11.edf', 'chb08_13.edf', 'chb08_21.edf']
+Seizure-free files used (15): ['chb08_03.edf', 'chb08_04.edf', 'chb08_10.edf', 'chb08_12.edf', 'chb08_14.edf', 'chb08_15.edf', 'chb08_16.edf', 'chb08_17.edf', 'chb08_18.edf', 'chb08_19.edf', 'chb08_20.edf', 'chb08_22.edf', 'chb08_23.edf', 'chb08_24.edf', 'chb08_29.edf']
+
+Extracting features for 20 recordings (n_jobs=2) ...
+  [chb08_05.edf] 250/1799 windows
+  [chb08_02.edf] 250/1799 windows
+  [chb08_05.edf] 500/1799 windows
+  [chb08_02.edf] 500/1799 windows
+  [chb08_05.edf] 750/1799 windows
+  [chb08_02.edf] 750/1799 windows
+  [chb08_05.edf] 1000/1799 windows
+  [chb08_02.edf] 1000/1799 windows
+  [chb08_05.edf] 1250/1799 windows
+  [chb08_02.edf] 1250/1799 windows
+  [chb08_05.edf] 1500/1799 windows
+  [chb08_02.edf] 1500/1799 windows
+  [chb08_05.edf] 1750/1799 windows
+  [chb08_02.edf] 1750/1799 windows
+  [chb08_05.edf] 1799/1799 windows
+  [chb08_05.edf] done in 76s
+  [chb08_02.edf] 1799/1799 windows
+  [chb08_02.edf] done in 76s
+  [chb08_11.edf] 250/1799 windows
+  [chb08_13.edf] 250/1799 windows
+  [chb08_11.edf] 500/1799 windows
+  [chb08_13.edf] 500/1799 windows
+  [chb08_11.edf] 750/1799 windows
+  [chb08_13.edf] 750/1799 windows
+  [chb08_11.edf] 1000/1799 windows
+  [chb08_13.edf] 1000/1799 windows
+  [chb08_11.edf] 1250/1799 windows
+  [chb08_13.edf] 1250/1799 windows
+  [chb08_11.edf] 1500/1799 windows
+  [chb08_13.edf] 1500/1799 windows
+  [chb08_11.edf] 1750/1799 windows
+  [chb08_13.edf] 1750/1799 windows
+  [chb08_11.edf] 1799/1799 windows
+  [chb08_11.edf] done in 76s
+  [chb08_13.edf] 1799/1799 windows
+  [chb08_13.edf] done in 76s
+  [chb08_21.edf] 250/1799 windows
+  [chb08_03.edf] 250/1799 windows
+  [chb08_21.edf] 500/1799 windows
+  [chb08_03.edf] 500/1799 windows
+  [chb08_21.edf] 750/1799 windows
+  [chb08_03.edf] 750/1799 windows
+  [chb08_21.edf] 1000/1799 windows
+  [chb08_03.edf] 1000/1799 windows
+  [chb08_21.edf] 1250/1799 windows
+  [chb08_03.edf] 1250/1799 windows
+  [chb08_21.edf] 1500/1799 windows
+  [chb08_03.edf] 1500/1799 windows
+  [chb08_21.edf] 1750/1799 windows
+  [chb08_03.edf] 1750/1799 windows
+  [chb08_21.edf] 1799/1799 windows
+  [chb08_03.edf] 1799/1799 windows
+  [chb08_21.edf] done in 62s
+  [chb08_03.edf] done in 62s
+  [chb08_04.edf] 250/1799 windows
+  [chb08_10.edf] 250/1799 windows
+  [chb08_04.edf] 500/1799 windows
+  [chb08_10.edf] 500/1799 windows
+  [chb08_04.edf] 750/1799 windows
+  [chb08_10.edf] 750/1799 windows
+  [chb08_04.edf] 1000/1799 windows
+  [chb08_10.edf] 1000/1799 windows
+  [chb08_04.edf] 1250/1799 windows
+  [chb08_10.edf] 1250/1799 windows
+  [chb08_10.edf] 1500/1799 windows
+  [chb08_04.edf] 1500/1799 windows
+  [chb08_10.edf] 1750/1799 windows
+  [chb08_04.edf] 1750/1799 windows
+  [chb08_10.edf] 1799/1799 windows
+  [chb08_10.edf] done in 62s
+  [chb08_04.edf] 1799/1799 windows
+  [chb08_04.edf] done in 62s
+  [chb08_12.edf] 250/1799 windows
+  [chb08_14.edf] 250/1799 windows
+  [chb08_12.edf] 500/1799 windows
+  [chb08_14.edf] 500/1799 windows
+  [chb08_12.edf] 750/1799 windows
+  [chb08_14.edf] 750/1799 windows
+  [chb08_12.edf] 1000/1799 windows
+  [chb08_14.edf] 1000/1799 windows
+  [chb08_12.edf] 1250/1799 windows
+  [chb08_14.edf] 1250/1799 windows
+  [chb08_12.edf] 1500/1799 windows
+  [chb08_14.edf] 1500/1799 windows
+  [chb08_12.edf] 1750/1799 windows
+  [chb08_14.edf] 1750/1799 windows
+  [chb08_12.edf] 1799/1799 windows
+  [chb08_14.edf] 1799/1799 windows
+  [chb08_12.edf] done in 62s
+  [chb08_14.edf] done in 62s
+  [chb08_16.edf] 250/1799 windows
+  [chb08_15.edf] 250/1799 windows
+  [chb08_16.edf] 500/1799 windows
+  [chb08_15.edf] 500/1799 windows
+  [chb08_15.edf] 750/1799 windows
+  [chb08_16.edf] 750/1799 windows
+  [chb08_15.edf] 1000/1799 windows
+  [chb08_16.edf] 1000/1799 windows
+  [chb08_15.edf] 1250/1799 windows
+  [chb08_16.edf] 1250/1799 windows
+  [chb08_15.edf] 1500/1799 windows
+  [chb08_16.edf] 1500/1799 windows
+  [chb08_15.edf] 1750/1799 windows
+  [chb08_16.edf] 1750/1799 windows
+  [chb08_15.edf] 1799/1799 windows
+  [chb08_15.edf] done in 61s
+  [chb08_16.edf] 1799/1799 windows
+  [chb08_16.edf] done in 61s
+  [chb08_17.edf] 250/1799 windows
+  [chb08_18.edf] 250/1799 windows
+  [chb08_17.edf] 500/1799 windows
+  [chb08_18.edf] 500/1799 windows
+  [chb08_17.edf] 750/1799 windows
+  [chb08_18.edf] 750/1799 windows
+  [chb08_17.edf] 1000/1799 windows
+  [chb08_18.edf] 1000/1799 windows
+  [chb08_17.edf] 1250/1799 windows
+  [chb08_18.edf] 1250/1799 windows
+  [chb08_17.edf] 1500/1799 windows
+  [chb08_18.edf] 1500/1799 windows
+  [chb08_17.edf] 1750/1799 windows
+  [chb08_18.edf] 1750/1799 windows
+  [chb08_17.edf] 1799/1799 windows
+  [chb08_17.edf] done in 61s
+  [chb08_18.edf] 1799/1799 windows
+  [chb08_18.edf] done in 61s
+  [chb08_19.edf] 250/1799 windows
+  [chb08_20.edf] 250/1799 windows
+  [chb08_19.edf] 500/1799 windows
+  [chb08_20.edf] 500/1799 windows
+  [chb08_19.edf] 750/1799 windows
+  [chb08_20.edf] 750/1799 windows
+  [chb08_19.edf] 1000/1799 windows
+  [chb08_20.edf] 1000/1799 windows
+  [chb08_19.edf] 1250/1799 windows
+  [chb08_20.edf] 1250/1799 windows
+  [chb08_19.edf] 1500/1799 windows
+  [chb08_20.edf] 1500/1799 windows
+  [chb08_20.edf] 1750/1799 windows
+  [chb08_19.edf] 1750/1799 windows
+  [chb08_20.edf] 1799/1799 windows
+  [chb08_19.edf] 1799/1799 windows
+  [chb08_20.edf] done in 61s
+  [chb08_19.edf] done in 61s
+  [chb08_22.edf] 250/1799 windows
+  [chb08_23.edf] 250/1799 windows
+  [chb08_22.edf] 500/1799 windows
+  [chb08_23.edf] 500/1799 windows
+  [chb08_22.edf] 750/1799 windows
+  [chb08_23.edf] 750/1799 windows
+  [chb08_22.edf] 1000/1799 windows
+  [chb08_23.edf] 1000/1799 windows
+  [chb08_22.edf] 1250/1799 windows
+  [chb08_23.edf] 1250/1799 windows
+  [chb08_22.edf] 1500/1799 windows
+  [chb08_23.edf] 1500/1799 windows
+  [chb08_22.edf] 1750/1799 windows
+  [chb08_23.edf] 1750/1799 windows
+  [chb08_22.edf] 1799/1799 windows
+  [chb08_22.edf] done in 61s
+  [chb08_23.edf] 1799/1799 windows
+  [chb08_23.edf] done in 61s
+  [chb08_24.edf] 250/1799 windows
+  [chb08_29.edf] 250/1810 windows
+  [chb08_24.edf] 500/1799 windows
+  [chb08_29.edf] 500/1810 windows
+  [chb08_24.edf] 750/1799 windows
+  [chb08_29.edf] 750/1810 windows
+  [chb08_24.edf] 1000/1799 windows
+  [chb08_29.edf] 1000/1810 windows
+  [chb08_24.edf] 1250/1799 windows
+  [chb08_29.edf] 1250/1810 windows
+  [chb08_24.edf] 1500/1799 windows
+  [chb08_29.edf] 1500/1810 windows
+  [chb08_24.edf] 1750/1799 windows
+  [chb08_29.edf] 1750/1810 windows
+  [chb08_24.edf] 1799/1799 windows
+  [chb08_24.edf] done in 76s
+  [chb08_29.edf] 1810/1810 windows
+  [chb08_29.edf] done in 76s
+
+Computing statistics, effect sizes and correlations ...
+
+DONE in 11.4 min. Outputs in channel_analysis_out/chb08
+  start with: channel_analysis_out/chb08\channel_analysis_report.md

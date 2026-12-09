@@ -1,0 +1,124 @@
+{
+  "validation": {
+    "balanced_accuracy": 0.3437074230678882,
+    "macro_f1": 0.31989303330230784,
+    "weighted_f1": 0.6195501006624436,
+    "confusion_matrix": [
+      [
+        443,
+        39,
+        2,
+        204
+      ],
+      [
+        41,
+        4,
+        0,
+        0
+      ],
+      [
+        1,
+        5,
+        5,
+        0
+      ],
+      [
+        40,
+        29,
+        9,
+        18
+      ]
+    ],
+    "per_class": {
+      "interictal": {
+        "precision": 0.8438095238095238,
+        "recall": 0.6438953488372093,
+        "f1": 0.7304204451772465,
+        "support": 688,
+        "predicted": 525
+      },
+      "preictal": {
+        "precision": 0.05194805194805195,
+        "recall": 0.08888888888888889,
+        "f1": 0.06557377049180328,
+        "support": 45,
+        "predicted": 77
+      },
+      "ictal": {
+        "precision": 0.3125,
+        "recall": 0.45454545454545453,
+        "f1": 0.37037037037037035,
+        "support": 11,
+        "predicted": 16
+      },
+      "postictal": {
+        "precision": 0.08108108108108109,
+        "recall": 0.1875,
+        "f1": 0.11320754716981132,
+        "support": 96,
+        "predicted": 222
+      }
+    }
+  },
+  "test": {
+    "balanced_accuracy": 0.2537668906712913,
+    "macro_f1": 0.25905273555891056,
+    "weighted_f1": 0.63864538649367,
+    "confusion_matrix": [
+      [
+        566,
+        76,
+        5,
+        12
+      ],
+      [
+        86,
+        0,
+        0,
+        1
+      ],
+      [
+        18,
+        0,
+        3,
+        0
+      ],
+      [
+        74,
+        0,
+        0,
+        1
+      ]
+    ],
+    "per_class": {
+      "interictal": {
+        "precision": 0.760752688172043,
+        "recall": 0.858877086494689,
+        "f1": 0.8068424803991446,
+        "support": 659,
+        "predicted": 744
+      },
+      "preictal": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 87,
+        "predicted": 76
+      },
+      "ictal": {
+        "precision": 0.375,
+        "recall": 0.14285714285714285,
+        "f1": 0.20689655172413793,
+        "support": 21,
+        "predicted": 8
+      },
+      "postictal": {
+        "precision": 0.07142857142857142,
+        "recall": 0.013333333333333334,
+        "f1": 0.02247191011235955,
+        "support": 75,
+        "predicted": 14
+      }
+    }
+  }
+}

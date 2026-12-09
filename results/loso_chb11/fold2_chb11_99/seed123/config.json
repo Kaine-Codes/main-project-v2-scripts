@@ -1,0 +1,41 @@
+{
+  "train_config": {
+    "epochs": 50,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 64,
+    "patience": 10,
+    "out_path": "results/loso_chb11\\fold2_chb11_99\\seed123\\best_model.pth",
+    "test_npz": "results/loso_chb11\\fold2_chb11_99\\test.npz",
+    "device": "cuda",
+    "class_weighting": "none",
+    "custom_weights": "0.7,1.5,2.0,1.5",
+    "dynamic_monitor_frac": 0.1,
+    "focal_gamma": 2.0,
+    "early_stopping": false,
+    "lr_scheduler": "none",
+    "lr_patience": 5,
+    "lr_cooldown": 2,
+    "lr_min": 1e-05,
+    "seq_len": 120,
+    "selection_metric": "macro_f1",
+    "feature_scaling": "robust",
+    "oversampling": "none",
+    "preictal_oversample": 2,
+    "ictal_oversample": 2,
+    "target_f1": "0.65,0.80,0.75,0.60",
+    "results_dir": "results",
+    "seed": 123,
+    "soft_targets": true
+  },
+  "best_epoch": 46,
+  "best_metric": "macro_f1",
+  "best_metric_value": 0.33411591673023944,
+  "model_params": 23940,
+  "experiment": {
+    "seed": 123,
+    "train_npz": "results/loso_chb11\\fold2_chb11_99\\seed123\\train_bal.npz",
+    "val_npz": "results/loso_chb11\\fold2_chb11_99\\val.npz",
+    "test_npz": "results/loso_chb11\\fold2_chb11_99\\test.npz"
+  }
+}

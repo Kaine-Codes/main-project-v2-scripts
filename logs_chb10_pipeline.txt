@@ -1,0 +1,144 @@
+
+============================================================
+  Pipeline: chb10
+  seq_len=120  seq_stride=4  seed=42  feature_set=F
+  Feature set F: 10 features/channel, 80 total
+  Features: ['hjorth_activity', 'hjorth_mobility', 'hjorth_complexity', 'zero_crossing_rate', 'theta_alpha_ratio', 'higuchi_fd', 'gamma_beta_ratio', 'theta_beta_ratio', 'beta_alpha_ratio', 'kurtosis']
+  Window: 4.0s, stride: 2.0s, overlap: 0.5
+  Sequence: seq_len=120 (4.0 min of context), seq_stride=4
+  Filter: causal_iir
+  Labels: fuzzy/soft  (preictal 20 min ramp, ambiguous last 60s, postictal 10 min)
+  Cross-file labels: True
+  Raw normalization: none
+============================================================
+
+[1/7] Analyzing EDFs ...
+  Found 25 EDFs (7 with seizures, 7 total seizures, 447s ictal)
+
+[2/7] Splitting EDFs (70% / 15% / 15%) ...
+
+  TRAIN (17 EDFs):
+    Files: ['chb10_01.edf', 'chb10_02.edf', 'chb10_03.edf', 'chb10_04.edf', 'chb10_05.edf', 'chb10_06.edf', 'chb10_07.edf', 'chb10_08.edf', 'chb10_12.edf', 'chb10_13.edf', 'chb10_14.edf', 'chb10_15.edf', 'chb10_16.edf', 'chb10_17.edf', 'chb10_18.edf', 'chb10_19.edf', 'chb10_20.edf']
+    Seizure files (2): ['chb10_12.edf', 'chb10_20.edf']
+    Seizures: 2
+    Ictal duration: 105s (1.8 min)
+
+  VAL (4 EDFs):
+    Files: ['chb10_21.edf', 'chb10_22.edf', 'chb10_27.edf', 'chb10_28.edf']
+    Seizure files (1): ['chb10_27.edf']
+    Seizures: 1
+    Ictal duration: 65s (1.1 min)
+
+  TEST (4 EDFs):
+    Files: ['chb10_30.edf', 'chb10_31.edf', 'chb10_38.edf', 'chb10_89.edf']
+    Seizure files (4): ['chb10_30.edf', 'chb10_31.edf', 'chb10_38.edf', 'chb10_89.edf']
+    Seizures: 4
+    Ictal duration: 277s (4.6 min)
+
+[3/7] Raw normalization: NONE (skipping patient calibration)
+  Features will be extracted from filtered-but-unnormalized EEG.
+
+[4a/7] Processing TRAIN (17 EDFs) ...
+    chb10_01.edf: 873 sequences -> {'Interictal': 873}
+    chb10_02.edf: 870 sequences -> {'Interictal': 870}
+    chb10_03.edf: 870 sequences -> {'Interictal': 870}
+    chb10_04.edf: 870 sequences -> {'Interictal': 870}
+    chb10_05.edf: 870 sequences -> {'Interictal': 870}
+    chb10_06.edf: 870 sequences -> {'Interictal': 870}
+    chb10_07.edf: 870 sequences -> {'Interictal': 870}
+    chb10_08.edf: 870 sequences -> {'Interictal': 870}
+    chb10_12.edf: 870 sequences -> {'Interictal': 716, 'Preictal': 67, 'Ictal': 12, 'Postictal': 75}
+    chb10_13.edf: +1 cross-file seizure zone(s) used for labels
+    chb10_13.edf: 870 sequences -> {'Interictal': 870}
+    chb10_14.edf: 870 sequences -> {'Interictal': 870}
+    chb10_15.edf: 870 sequences -> {'Interictal': 870}
+    chb10_16.edf: 870 sequences -> {'Interictal': 870}
+    chb10_17.edf: 870 sequences -> {'Interictal': 870}
+    chb10_18.edf: 870 sequences -> {'Interictal': 870}
+    chb10_19.edf: 870 sequences -> {'Interictal': 870}
+    chb10_20.edf: 872 sequences -> {'Interictal': 757, 'Preictal': 67, 'Ictal': 16, 'Postictal': 32}
+  TRAIN (14,795 sequences):
+      Interictal:   14,526 ( 98.2%)
+        Preictal:      134 (  0.9%)
+           Ictal:       28 (  0.2%)
+       Postictal:      107 (  0.7%)
+
+[4b/7] Processing VAL (4 EDFs) ...
+    chb10_21.edf: +1 cross-file seizure zone(s) used for labels
+    chb10_21.edf: 870 sequences -> {'Interictal': 870}
+    chb10_22.edf: 870 sequences -> {'Interictal': 870}
+    chb10_27.edf: 873 sequences -> {'Interictal': 715, 'Preictal': 68, 'Ictal': 15, 'Postictal': 75}
+    chb10_28.edf: 870 sequences -> {'Interictal': 870}
+  VAL (3,483 sequences):
+      Interictal:    3,325 ( 95.5%)
+        Preictal:       68 (  2.0%)
+           Ictal:       15 (  0.4%)
+       Postictal:       75 (  2.2%)
+
+[4c/7] Processing TEST (4 EDFs) ...
+    chb10_30.edf: 872 sequences -> {'Interictal': 715, 'Preictal': 68, 'Ictal': 14, 'Postictal': 75}
+    chb10_31.edf: 873 sequences -> {'Interictal': 714, 'Preictal': 67, 'Ictal': 17, 'Postictal': 75}
+    chb10_38.edf: +1 cross-file seizure zone(s) used for labels
+    chb10_38.edf: 870 sequences -> {'Interictal': 709, 'Preictal': 67, 'Ictal': 19, 'Postictal': 75}
+    chb10_89.edf: 870 sequences -> {'Interictal': 713, 'Preictal': 68, 'Ictal': 14, 'Postictal': 75}
+  TEST (3,485 sequences):
+      Interictal:    2,851 ( 81.8%)
+        Preictal:      270 (  7.7%)
+           Ictal:       64 (  1.8%)
+       Postictal:      300 (  8.6%)
+
+[5/7] Running sanity checks ...
+  Sanity checks passed (limited — no calibration to verify). ✓
+  Soft labels valid (rows sum to 1, argmax == hard label). ✓
+
+[6/7] Saving partitions ...
+  Saved 14,795 sequences of shape (120, 80) -> 4s_windows_chb10_noraw\chb10_train.npz
+  Saved 3,483 sequences of shape (120, 80) -> 4s_windows_chb10_noraw\chb10_val.npz
+  Saved 3,485 sequences of shape (120, 80) -> 4s_windows_chb10_noraw\chb10_test.npz
+
+[7/7] Undersampling Interictal + Postictal in TRAINING ...
+  BEFORE undersampling (14,795 sequences):
+      Interictal:   14,526 ( 98.2%)
+        Preictal:      134 (  0.9%)
+           Ictal:       28 (  0.2%)
+       Postictal:      107 (  0.7%)
+  Undersample Interictal target (auto): 134 (matching Preictal count)
+  AFTER Interictal undersampling (403 sequences):
+      Interictal:      134 ( 33.3%)
+        Preictal:      134 ( 33.3%)
+           Ictal:       28 (  6.9%)
+       Postictal:      107 ( 26.6%)
+  Undersample Postictal target (auto): 134 (matching Preictal count)
+  Target (134) >= Postictal count (107); no undersampling needed.
+  AFTER Postictal undersampling (403 sequences):
+      Interictal:      134 ( 33.3%)
+        Preictal:      134 ( 33.3%)
+           Ictal:       28 (  6.9%)
+       Postictal:      107 ( 26.6%)
+  Saved 403 sequences of shape (120, 80) -> 4s_windows_chb10_noraw\chb10_train_balanced.npz
+
+  Config saved -> 4s_windows_chb10_noraw\chb10_config.json
+
+============================================================
+  Pipeline complete for chb10
+============================================================
+
+  Output files:
+    4s_windows_chb10_noraw\chb10_train.npz          (14,795 sequences)
+    4s_windows_chb10_noraw\chb10_train_balanced.npz (403 sequences)
+    4s_windows_chb10_noraw\chb10_val.npz            (3,483 sequences)
+    4s_windows_chb10_noraw\chb10_test.npz           (3,485 sequences)
+    4s_windows_chb10_noraw\chb10_config.json
+
+  Next step — train TCN:
+    python eeg_tcn.py \
+      --train_npz 4s_windows_chb10_noraw\chb10_train_balanced.npz \
+      --val_npz   4s_windows_chb10_noraw\chb10_val.npz \
+      --test_npz  4s_windows_chb10_noraw\chb10_test.npz \
+      --class_weighting none \
+      --channel_sizes 32,32,48,48,64,64 --convs_per_block 1 --readout last --norm layer \
+      --seq_len 120 \
+      --soft_targets \
+      --in_channels 80 \
+      --epochs 50 --lr 1e-3 --batch_size 64
+

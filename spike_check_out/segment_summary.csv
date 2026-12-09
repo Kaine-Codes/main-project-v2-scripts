@@ -1,0 +1,11 @@
+patient,segment,minutes,spikes_per_min,median_gap_s
+chb08,ictal,19,36.125,0.65234375
+chb08,interictal,1016,2.875,2.2998046875
+chb08,postictal,45,2.875,1.208984375
+chb08,preictal_10-0,46,5.4375,1.375
+chb08,preictal_20-10,54,5.375,1.55078125
+chb10,ictal,15,55.375,0.15234375
+chb10,interictal,2757,0.375,0.8876953125
+chb10,postictal,63,1.375,0.69140625
+chb10,preictal_10-0,63,1.0,2.18359375
+chb10,preictal_20-10,77,1.625,1.203125

@@ -613,6 +613,29 @@ def plot_ranking(rank_df, path, title):
     fig.tight_layout(); fig.savefig(path, dpi=140); plt.close(fig)
 
 
+def plot_task_bars(rank_df, plot_dir, patient):
+    """3 bar graphs: best channels for preictal, for ictal, and for both (black edge = model's set c)."""
+    d = rank_df.set_index("channel")
+    pre, ict = d.score_top.fillna(0).clip(lower=0), d.ictal_score_top.fillna(0).clip(lower=0)
+    # "both" = the weaker of the two scores, each scaled to its own max, so a channel must be good at both
+    both = np.minimum(pre / (pre.max() or 1), ict / (ict.max() or 1))
+    for name, s, xl in (("preictal", pre, "preictal-vs-interictal score_top"),
+                        ("ictal", ict, "ictal-vs-interictal score (ictal_score_top)"),
+                        ("both", both, "min(preictal, ictal) score, each scaled to its max")):
+        s = s.sort_values()
+        fig, ax = plt.subplots(figsize=(8, 0.32 * len(s) + 1.5))
+        top = set(s.index[-5:][s.iloc[-5:] > 0])
+        ax.barh(s.index, s.values, color=["#2e7d32" if c in top else "#9e9e9e" for c in s.index],
+                edgecolor=["black" if c in CHANNEL_SETS["c"] else "none" for c in s.index], linewidth=1.2)
+        ax.set_xlabel(xl)
+        ax.set_title(f"{patient}: best channels for {name} (green = top 5, black edge = model's 8 channels)",
+                     fontsize=10)
+        fig.tight_layout(); fig.savefig(os.path.join(plot_dir, f"channel_best_{name}.png"), dpi=140); plt.close(fig)
+    out = pd.DataFrame({"preictal_score": pre, "ictal_score": ict, "both_score": both,
+                        "in_set_c": [c in CHANNEL_SETS["c"] for c in d.index]}).sort_values("both_score", ascending=False)
+    out.to_csv(os.path.join(plot_dir, "..", "channel_task_scores.csv"), index_label="channel")
+
+
 def plot_corr(corr, order_by, path, title):
     from scipy.cluster.hierarchy import linkage, leaves_list
     from scipy.spatial.distance import squareform
@@ -996,6 +1019,7 @@ def main():
             plot_per_seizure(agg_all, feat_names, os.path.join(plot_dir, "per_seizure_heatmaps_pre_vs_inter.png"),
                              "Per-seizure preictal-vs-interictal Cliff's delta (EXPLORATORY)")
             plot_ranking(rank, os.path.join(plot_dir, "channel_ranking.png"), "EXPLORATORY channel ranking")
+            plot_task_bars(rank, plot_dir, os.path.basename(os.path.normpath(a.patient_dir)))
             plot_corr(corr_all, None, os.path.join(plot_dir, "channel_correlation_heatmap.png"),
                       "Channel redundancy")
             top = [c for c in rank.channel if c in eligible_all][:8]

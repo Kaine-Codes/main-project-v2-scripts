@@ -58,8 +58,12 @@ CHANNEL_SETS = {
     # d: channels picked by channel_analysis_multi.py (top8_diverse) in >= 3 of 5 fold-safe CHB08 folds
     #    (2026-11-30). Evidence is weak (no channel beat the timing-matched null); test against c, don't assume.
     'd': ['T8-P8-0', 'FT10-T8', 'P3-O1', 'P7-O1', 'C4-P4', 'F4-C4', 'P4-O2', 'P8-O2'],
+    # 2026-12-08: top 8 by channel_task_scores.csv both_score (EXPLORATORY, all seizures -> optimistic).
+    'chb08top': ['P3-O1', 'P4-O2', 'FT10-T8', 'C4-P4', 'P7-O1', 'T8-P8-0', 'F4-C4', 'T7-FT9'],
+    'chb10top': ['F3-C3', 'C3-P3', 'FZ-CZ', 'FP1-F3', 'F4-C4', 'CZ-PZ', 'FT10-T8', 'T7-P7'],
+    'common0810': ['P3-O1', 'F3-C3', 'FT10-T8', 'F4-C4', 'P4-O2', 'C3-P3', 'FZ-CZ', 'FP1-F3'],  # mean of both patients
 }
-DEFAULT_CHANNEL_SET = 'a'
+DEFAULT_CHANNEL_SET = 'c'   # 8 ch, ADS1299 (decision D1)
 CHANNELS = CHANNEL_SETS[DEFAULT_CHANNEL_SET]  # backward-compatible default
 TARGET_SFREQ = 256          # Hz, per CHB-MIT native sampling rate
 BANDPASS_LOW = 0.5          # Hz

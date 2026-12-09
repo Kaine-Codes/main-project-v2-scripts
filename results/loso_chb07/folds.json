@@ -1,0 +1,143 @@
+{
+  "folds": [
+    {
+      "id": 0,
+      "test_seizure_file": "chb07_12.edf",
+      "train": [
+        "chb07_14.edf",
+        "chb07_15.edf",
+        "chb07_16.edf",
+        "chb07_17.edf",
+        "chb07_18.edf",
+        "chb07_19.edf"
+      ],
+      "val": [
+        "chb07_07.edf",
+        "chb07_08.edf",
+        "chb07_09.edf",
+        "chb07_10.edf",
+        "chb07_11.edf",
+        "chb07_13.edf"
+      ],
+      "test": [
+        "chb07_01.edf",
+        "chb07_02.edf",
+        "chb07_03.edf",
+        "chb07_04.edf",
+        "chb07_05.edf",
+        "chb07_06.edf",
+        "chb07_12.edf"
+      ]
+    },
+    {
+      "id": 1,
+      "test_seizure_file": "chb07_13.edf",
+      "train": [
+        "chb07_01.edf",
+        "chb07_02.edf",
+        "chb07_03.edf",
+        "chb07_04.edf",
+        "chb07_05.edf",
+        "chb07_06.edf",
+        "chb07_12.edf"
+      ],
+      "val": [
+        "chb07_14.edf",
+        "chb07_15.edf",
+        "chb07_16.edf",
+        "chb07_17.edf",
+        "chb07_18.edf",
+        "chb07_19.edf"
+      ],
+      "test": [
+        "chb07_07.edf",
+        "chb07_08.edf",
+        "chb07_09.edf",
+        "chb07_10.edf",
+        "chb07_11.edf",
+        "chb07_13.edf"
+      ]
+    },
+    {
+      "id": 2,
+      "test_seizure_file": "chb07_19.edf",
+      "train": [
+        "chb07_07.edf",
+        "chb07_08.edf",
+        "chb07_09.edf",
+        "chb07_10.edf",
+        "chb07_11.edf",
+        "chb07_13.edf"
+      ],
+      "val": [
+        "chb07_01.edf",
+        "chb07_02.edf",
+        "chb07_03.edf",
+        "chb07_04.edf",
+        "chb07_05.edf",
+        "chb07_06.edf",
+        "chb07_12.edf"
+      ],
+      "test": [
+        "chb07_14.edf",
+        "chb07_15.edf",
+        "chb07_16.edf",
+        "chb07_17.edf",
+        "chb07_18.edf",
+        "chb07_19.edf"
+      ]
+    }
+  ],
+  "args": {
+    "data_dir": "4s_windows_chb07_noraw",
+    "patient": "chb07",
+    "out_dir": "results/loso_chb07",
+    "results_dir": "results",
+    "summary": "D:\\main_project\\ic_project\\ecg_data_folder\\chb07\\chb07-summary.txt",
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "epochs": 50,
+    "batch_size": 64,
+    "lr": 0.001,
+    "channel_sizes": "32,32,48,48,64,64",
+    "conv": "depthwise",
+    "feature_scaling": "robust",
+    "class_weighting": "none",
+    "no_soft_targets": false,
+    "smooth_k": 3,
+    "fa_targets": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "persist_n": 1,
+    "sop_min": 20.0,
+    "sph_min": 0.0,
+    "no_ctx_zones": false,
+    "no_ensemble": false,
+    "inter_ratio": 1.0,
+    "post_ratio": 1.0,
+    "recalibrate": false,
+    "edf_dir": null,
+    "resume": true,
+    "only_eval": false,
+    "pred_dir": null,
+    "no_threshold_analysis": false,
+    "analysis_thr_grid": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "fa_context_thr": 0.5,
+    "soft_targets": true
+  }
+}

@@ -1,0 +1,140 @@
+
+============================================================
+  Pipeline: chb08
+  seq_len=120  seq_stride=4  seed=42  feature_set=F
+  Feature set F: 10 features/channel, 80 total
+  Features: ['hjorth_activity', 'hjorth_mobility', 'hjorth_complexity', 'zero_crossing_rate', 'theta_alpha_ratio', 'higuchi_fd', 'gamma_beta_ratio', 'theta_beta_ratio', 'beta_alpha_ratio', 'kurtosis']
+  Window: 4.0s, stride: 2.0s, overlap: 0.5
+  Sequence: seq_len=120 (4.0 min of context), seq_stride=4
+  Filter: causal_iir
+  Labels: fuzzy/soft  (preictal 20 min ramp, ambiguous last 60s, postictal 10 min)
+  Cross-file labels: True
+  Raw normalization: none
+============================================================
+
+[1/7] Analyzing EDFs ...
+  Found 20 EDFs (5 with seizures, 5 total seizures, 919s ictal)
+
+[2/7] Splitting EDFs (70% / 15% / 15%) ...
+  NOTE: Moved a seizure EDF from train->test to guarantee seizure representation.
+
+  TRAIN (13 EDFs):
+    Files: ['chb08_02.edf', 'chb08_03.edf', 'chb08_04.edf', 'chb08_05.edf', 'chb08_10.edf', 'chb08_11.edf', 'chb08_12.edf', 'chb08_14.edf', 'chb08_15.edf', 'chb08_16.edf', 'chb08_17.edf', 'chb08_18.edf', 'chb08_19.edf']
+    Seizure files (3): ['chb08_02.edf', 'chb08_05.edf', 'chb08_11.edf']
+    Seizures: 3
+    Ictal duration: 495s (8.2 min)
+
+  VAL (3 EDFs):
+    Files: ['chb08_20.edf', 'chb08_21.edf', 'chb08_22.edf']
+    Seizure files (1): ['chb08_21.edf']
+    Seizures: 1
+    Ictal duration: 264s (4.4 min)
+
+  TEST (4 EDFs):
+    Files: ['chb08_13.edf', 'chb08_23.edf', 'chb08_24.edf', 'chb08_29.edf']
+    Seizure files (1): ['chb08_13.edf']
+    Seizures: 1
+    Ictal duration: 160s (2.7 min)
+
+[3/7] Raw normalization: NONE (skipping patient calibration)
+  Features will be extracted from filtered-but-unnormalized EEG.
+
+[4a/7] Processing TRAIN (13 EDFs) ...
+    chb08_02.edf: 420 sequences -> {'Interictal': 248, 'Preictal': 68, 'Ictal': 29, 'Postictal': 75}
+    chb08_03.edf: +1 cross-file seizure zone(s) used for labels
+    chb08_03.edf: 420 sequences -> {'Interictal': 420}
+    chb08_04.edf: 420 sequences -> {'Interictal': 420}
+    chb08_05.edf: 420 sequences -> {'Interictal': 253, 'Preictal': 67, 'Ictal': 31, 'Postictal': 69}
+    chb08_10.edf: 420 sequences -> {'Interictal': 420}
+    chb08_11.edf: 420 sequences -> {'Interictal': 269, 'Preictal': 67, 'Ictal': 25, 'Postictal': 59}
+    chb08_12.edf: +1 cross-file seizure zone(s) used for labels
+    chb08_12.edf: 420 sequences -> {'Interictal': 420}
+    chb08_14.edf: +1 cross-file seizure zone(s) used for labels
+    chb08_14.edf: 420 sequences -> {'Interictal': 420}
+    chb08_15.edf: 420 sequences -> {'Interictal': 420}
+    chb08_16.edf: 420 sequences -> {'Interictal': 420}
+    chb08_17.edf: 420 sequences -> {'Interictal': 420}
+    chb08_18.edf: 420 sequences -> {'Interictal': 420}
+    chb08_19.edf: 420 sequences -> {'Interictal': 420}
+  TRAIN (5,460 sequences):
+      Interictal:    4,970 ( 91.0%)
+        Preictal:      202 (  3.7%)
+           Ictal:       85 (  1.6%)
+       Postictal:      203 (  3.7%)
+
+[4b/7] Processing VAL (3 EDFs) ...
+    chb08_20.edf: 420 sequences -> {'Interictal': 420}
+    chb08_21.edf: 420 sequences -> {'Interictal': 237, 'Preictal': 67, 'Ictal': 41, 'Postictal': 75}
+    chb08_22.edf: +1 cross-file seizure zone(s) used for labels
+    chb08_22.edf: 420 sequences -> {'Interictal': 420}
+  VAL (1,260 sequences):
+      Interictal:    1,077 ( 85.5%)
+        Preictal:       67 (  5.3%)
+           Ictal:       41 (  3.3%)
+       Postictal:       75 (  6.0%)
+
+[4c/7] Processing TEST (4 EDFs) ...
+    chb08_13.edf: 420 sequences -> {'Interictal': 250, 'Preictal': 67, 'Ictal': 28, 'Postictal': 75}
+    chb08_23.edf: 420 sequences -> {'Interictal': 420}
+    chb08_24.edf: 420 sequences -> {'Interictal': 420}
+    chb08_29.edf: 423 sequences -> {'Interictal': 423}
+  TEST (1,683 sequences):
+      Interictal:    1,513 ( 89.9%)
+        Preictal:       67 (  4.0%)
+           Ictal:       28 (  1.7%)
+       Postictal:       75 (  4.5%)
+
+[5/7] Running sanity checks ...
+  Sanity checks passed (limited — no calibration to verify). ✓
+  Soft labels valid (rows sum to 1, argmax == hard label). ✓
+
+[6/7] Saving partitions ...
+  Saved 5,460 sequences of shape (120, 80) -> 4s_windows_chb08_common0810_noraw\chb08_train.npz
+  Saved 1,260 sequences of shape (120, 80) -> 4s_windows_chb08_common0810_noraw\chb08_val.npz
+  Saved 1,683 sequences of shape (120, 80) -> 4s_windows_chb08_common0810_noraw\chb08_test.npz
+
+[7/7] Undersampling Interictal + Postictal in TRAINING ...
+  BEFORE undersampling (5,460 sequences):
+      Interictal:    4,970 ( 91.0%)
+        Preictal:      202 (  3.7%)
+           Ictal:       85 (  1.6%)
+       Postictal:      203 (  3.7%)
+  Undersample Interictal target (auto): 202 (matching Preictal count)
+  AFTER Interictal undersampling (692 sequences):
+      Interictal:      202 ( 29.2%)
+        Preictal:      202 ( 29.2%)
+           Ictal:       85 ( 12.3%)
+       Postictal:      203 ( 29.3%)
+  Undersample Postictal target (auto): 202 (matching Preictal count)
+  AFTER Postictal undersampling (691 sequences):
+      Interictal:      202 ( 29.2%)
+        Preictal:      202 ( 29.2%)
+           Ictal:       85 ( 12.3%)
+       Postictal:      202 ( 29.2%)
+  Saved 691 sequences of shape (120, 80) -> 4s_windows_chb08_common0810_noraw\chb08_train_balanced.npz
+
+  Config saved -> 4s_windows_chb08_common0810_noraw\chb08_config.json
+
+============================================================
+  Pipeline complete for chb08
+============================================================
+
+  Output files:
+    4s_windows_chb08_common0810_noraw\chb08_train.npz          (5,460 sequences)
+    4s_windows_chb08_common0810_noraw\chb08_train_balanced.npz (691 sequences)
+    4s_windows_chb08_common0810_noraw\chb08_val.npz            (1,260 sequences)
+    4s_windows_chb08_common0810_noraw\chb08_test.npz           (1,683 sequences)
+    4s_windows_chb08_common0810_noraw\chb08_config.json
+
+  Next step — train TCN:
+    python eeg_tcn.py \
+      --train_npz 4s_windows_chb08_common0810_noraw\chb08_train_balanced.npz \
+      --val_npz   4s_windows_chb08_common0810_noraw\chb08_val.npz \
+      --test_npz  4s_windows_chb08_common0810_noraw\chb08_test.npz \
+      --class_weighting none \
+      --channel_sizes 32,32,48,48,64,64 --convs_per_block 1 --readout last --norm layer \
+      --seq_len 120 \
+      --soft_targets \
+      --in_channels 80 \
+      --epochs 50 --lr 1e-3 --batch_size 64
+

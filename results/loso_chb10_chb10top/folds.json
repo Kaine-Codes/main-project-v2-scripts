@@ -1,0 +1,301 @@
+{
+  "folds": [
+    {
+      "id": 0,
+      "test_seizure_file": "chb10_12.edf",
+      "train": [
+        "chb10_07.edf",
+        "chb10_08.edf",
+        "chb10_13.edf",
+        "chb10_14.edf",
+        "chb10_15.edf",
+        "chb10_16.edf",
+        "chb10_17.edf",
+        "chb10_18.edf",
+        "chb10_19.edf",
+        "chb10_21.edf",
+        "chb10_22.edf",
+        "chb10_27.edf",
+        "chb10_28.edf",
+        "chb10_30.edf",
+        "chb10_31.edf",
+        "chb10_38.edf",
+        "chb10_89.edf"
+      ],
+      "val": [
+        "chb10_04.edf",
+        "chb10_05.edf",
+        "chb10_06.edf",
+        "chb10_20.edf"
+      ],
+      "test": [
+        "chb10_01.edf",
+        "chb10_02.edf",
+        "chb10_03.edf",
+        "chb10_12.edf"
+      ]
+    },
+    {
+      "id": 1,
+      "test_seizure_file": "chb10_20.edf",
+      "train": [
+        "chb10_01.edf",
+        "chb10_02.edf",
+        "chb10_03.edf",
+        "chb10_12.edf",
+        "chb10_14.edf",
+        "chb10_15.edf",
+        "chb10_16.edf",
+        "chb10_17.edf",
+        "chb10_18.edf",
+        "chb10_19.edf",
+        "chb10_21.edf",
+        "chb10_22.edf",
+        "chb10_28.edf",
+        "chb10_30.edf",
+        "chb10_31.edf",
+        "chb10_38.edf",
+        "chb10_89.edf"
+      ],
+      "val": [
+        "chb10_07.edf",
+        "chb10_08.edf",
+        "chb10_13.edf",
+        "chb10_27.edf"
+      ],
+      "test": [
+        "chb10_04.edf",
+        "chb10_05.edf",
+        "chb10_06.edf",
+        "chb10_20.edf"
+      ]
+    },
+    {
+      "id": 2,
+      "test_seizure_file": "chb10_27.edf",
+      "train": [
+        "chb10_01.edf",
+        "chb10_02.edf",
+        "chb10_03.edf",
+        "chb10_04.edf",
+        "chb10_05.edf",
+        "chb10_06.edf",
+        "chb10_12.edf",
+        "chb10_17.edf",
+        "chb10_18.edf",
+        "chb10_19.edf",
+        "chb10_20.edf",
+        "chb10_21.edf",
+        "chb10_22.edf",
+        "chb10_28.edf",
+        "chb10_31.edf",
+        "chb10_38.edf",
+        "chb10_89.edf"
+      ],
+      "val": [
+        "chb10_14.edf",
+        "chb10_15.edf",
+        "chb10_16.edf",
+        "chb10_30.edf"
+      ],
+      "test": [
+        "chb10_07.edf",
+        "chb10_08.edf",
+        "chb10_13.edf",
+        "chb10_27.edf"
+      ]
+    },
+    {
+      "id": 3,
+      "test_seizure_file": "chb10_30.edf",
+      "train": [
+        "chb10_01.edf",
+        "chb10_02.edf",
+        "chb10_03.edf",
+        "chb10_04.edf",
+        "chb10_05.edf",
+        "chb10_06.edf",
+        "chb10_07.edf",
+        "chb10_08.edf",
+        "chb10_12.edf",
+        "chb10_13.edf",
+        "chb10_19.edf",
+        "chb10_20.edf",
+        "chb10_21.edf",
+        "chb10_22.edf",
+        "chb10_27.edf",
+        "chb10_28.edf",
+        "chb10_38.edf",
+        "chb10_89.edf"
+      ],
+      "val": [
+        "chb10_17.edf",
+        "chb10_18.edf",
+        "chb10_31.edf"
+      ],
+      "test": [
+        "chb10_14.edf",
+        "chb10_15.edf",
+        "chb10_16.edf",
+        "chb10_30.edf"
+      ]
+    },
+    {
+      "id": 4,
+      "test_seizure_file": "chb10_31.edf",
+      "train": [
+        "chb10_01.edf",
+        "chb10_02.edf",
+        "chb10_03.edf",
+        "chb10_04.edf",
+        "chb10_05.edf",
+        "chb10_06.edf",
+        "chb10_07.edf",
+        "chb10_08.edf",
+        "chb10_12.edf",
+        "chb10_13.edf",
+        "chb10_14.edf",
+        "chb10_15.edf",
+        "chb10_16.edf",
+        "chb10_20.edf",
+        "chb10_22.edf",
+        "chb10_27.edf",
+        "chb10_28.edf",
+        "chb10_30.edf",
+        "chb10_89.edf"
+      ],
+      "val": [
+        "chb10_19.edf",
+        "chb10_21.edf",
+        "chb10_38.edf"
+      ],
+      "test": [
+        "chb10_17.edf",
+        "chb10_18.edf",
+        "chb10_31.edf"
+      ]
+    },
+    {
+      "id": 5,
+      "test_seizure_file": "chb10_38.edf",
+      "train": [
+        "chb10_01.edf",
+        "chb10_02.edf",
+        "chb10_03.edf",
+        "chb10_04.edf",
+        "chb10_05.edf",
+        "chb10_06.edf",
+        "chb10_07.edf",
+        "chb10_08.edf",
+        "chb10_12.edf",
+        "chb10_13.edf",
+        "chb10_14.edf",
+        "chb10_15.edf",
+        "chb10_16.edf",
+        "chb10_17.edf",
+        "chb10_18.edf",
+        "chb10_20.edf",
+        "chb10_27.edf",
+        "chb10_30.edf",
+        "chb10_31.edf"
+      ],
+      "val": [
+        "chb10_22.edf",
+        "chb10_28.edf",
+        "chb10_89.edf"
+      ],
+      "test": [
+        "chb10_19.edf",
+        "chb10_21.edf",
+        "chb10_38.edf"
+      ]
+    },
+    {
+      "id": 6,
+      "test_seizure_file": "chb10_89.edf",
+      "train": [
+        "chb10_04.edf",
+        "chb10_05.edf",
+        "chb10_06.edf",
+        "chb10_07.edf",
+        "chb10_08.edf",
+        "chb10_13.edf",
+        "chb10_14.edf",
+        "chb10_15.edf",
+        "chb10_16.edf",
+        "chb10_17.edf",
+        "chb10_18.edf",
+        "chb10_19.edf",
+        "chb10_20.edf",
+        "chb10_21.edf",
+        "chb10_27.edf",
+        "chb10_30.edf",
+        "chb10_31.edf",
+        "chb10_38.edf"
+      ],
+      "val": [
+        "chb10_01.edf",
+        "chb10_02.edf",
+        "chb10_03.edf",
+        "chb10_12.edf"
+      ],
+      "test": [
+        "chb10_22.edf",
+        "chb10_28.edf",
+        "chb10_89.edf"
+      ]
+    }
+  ],
+  "args": {
+    "data_dir": "4s_windows_chb10_chb10top_noraw",
+    "patient": "chb10",
+    "out_dir": "results/loso_chb10_chb10top",
+    "results_dir": "results",
+    "summary": "D:/main_project/ic_project/ecg_data_folder/chb10/chb10-summary.txt",
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "epochs": 50,
+    "batch_size": 64,
+    "lr": 0.001,
+    "channel_sizes": "32,32,48,48,64,64",
+    "conv": "depthwise",
+    "feature_scaling": "robust",
+    "class_weighting": "none",
+    "no_soft_targets": false,
+    "smooth_k": 3,
+    "fa_targets": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "persist_n": 1,
+    "sop_min": 20.0,
+    "sph_min": 0.0,
+    "no_ctx_zones": false,
+    "no_ensemble": false,
+    "inter_ratio": 1.0,
+    "post_ratio": 1.0,
+    "recalibrate": false,
+    "edf_dir": null,
+    "resume": true,
+    "only_eval": false,
+    "pred_dir": null,
+    "no_threshold_analysis": false,
+    "analysis_thr_grid": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "fa_context_thr": 0.5,
+    "soft_targets": true
+  }
+}

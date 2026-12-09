@@ -390,6 +390,10 @@ def main():
             np.savez(va_npz, features=Xva, labels=yva, soft_labels=sva, groups=gva, feature_names=feat_names)
             np.savez(te_npz, features=Xte, labels=yte, soft_labels=ste, groups=gte, feature_names=feat_names)
             pi_true = np.bincount(ytr, minlength=4).tolist()
+            if pi_true[1] == 0:  # e.g. chb11 fold 1: the only training seizure has no recorded preictal period
+                print(f"\n[warn] fold {fold['id']} (test {fold['test_seizure_file']}) SKIPPED: "
+                      f"0 Preictal sequences in its training set, cannot train. Train dist {pi_true}")
+                continue
             pi_bal = np.bincount(ytr[balance_idx(ytr, 0, args.inter_ratio, args.post_ratio)], minlength=4).tolist()
             fc = {**cfg, "val_files": fold["val"], "test_files": fold["test"], "train_files": fold["train"],
                   "train_distribution": pi_true, "train_balanced_distribution": pi_bal,

@@ -160,6 +160,9 @@ def load_run(exp_dir, pred_dir=None, seeds=None):
         fdn = fdn_of(fo)
         fdir = os.path.join(exp_dir, fdn)
         te_path, fc_path = os.path.join(fdir, "test.npz"), os.path.join(fdir, "fold_config.json")
+        if not os.path.isfile(fc_path) and not glob.glob(os.path.join(pred_root, fdn, "seed*", "predictions_test.npz")):
+            print(f"[warn] {fdn}: skipped (never trained, e.g. 0 training Preictal in run_loso.py)")
+            continue
         if not (os.path.isfile(te_path) and os.path.isfile(fc_path)):
             raise SystemExit(f"{fdir} lacks test.npz / fold_config.json (written by run_loso.py)")
         cfg = json.load(open(fc_path))
@@ -1092,17 +1095,17 @@ def collect(exp_dirs, out_dir):
     with open(os.path.join(out_dir, "all_patients_sweep.csv"), "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
 
-    fig, axs = plt.subplots(1, 2, figsize=(12, 4.6))
+    fig, axs = plt.subplots(1, 2, figsize=(13, 4.8))
+    colors = plt.get_cmap("tab10").colors
+    # legend label: patient + how many seizures / seizure files (= LOSO folds) it was trained and tested on
+    labels = [f"{run['patient']}: {run['sweep'][0]['n_seizures']} seizures in {run['n_folds']} files" for run in runs]
     for k, (key, lab) in enumerate([("sens_mean", "strict sensitivity"), ("fa_h_mean", "false alarms per hour")]):
         ax = axs[k]
         M = np.array([[next((r[key] for r in run["sweep"] if r["thr"] == t), np.nan) for t in grid] for run in runs])
-        for row in M:
-            ax.plot(grid, row, color=C_GRAY, lw=0.8, alpha=0.6)
-        med = np.nanmedian(M, 0)
-        q1, q3 = np.nanpercentile(M, 25, 0), np.nanpercentile(M, 75, 0)
-        ax.fill_between(grid, q1, q3, color=C_BLUE if k == 0 else C_ORANGE, alpha=0.18, lw=0)
-        ax.plot(grid, med, "-o", color=C_BLUE if k == 0 else C_ORANGE, lw=2.2, ms=5,
-                label=f"median of {len(runs)} patients (band = IQR; grey = each patient)")
+        for i, row in enumerate(M):
+            ax.plot(grid, row, "-o", color=colors[i % len(colors)], lw=1.6, ms=4, label=labels[i])
+        if len(runs) > 1:
+            ax.plot(grid, np.nanmedian(M, 0), "--", color=C_TEXT, lw=1.4, label=f"median of {len(runs)} patients")
         ax.axvline(0.5, color=C_TEXT2, lw=0.8)
         ax.set_xlabel("alarm threshold"); ax.set_ylabel(lab); ax.set_xticks(grid)
         _style(ax, lab)
@@ -1114,10 +1117,10 @@ def collect(exp_dirs, out_dir):
 
     L = ["# Threshold sweep across patients", "", "![all](fig_all_patients_sweep.png)", "",
          "Strict sensitivity @ FA/h (mean over seeds) per patient and threshold. **0.5 = primary.**", "",
-         "| patient | seizures | " + " | ".join(f"{t:g}" for t in grid) + " |", "|---|---|" + "---|" * len(grid)]
+         "| patient | seizures | seizure files | " + " | ".join(f"{t:g}" for t in grid) + " |", "|---|---|---|" + "---|" * len(grid)]
     for run in runs:
         cell = {r["thr"]: f"{r['sens_mean']:.2f} @ {r['fa_h_mean']:.2f}" for r in run["sweep"]}
-        L.append(f"| {run['patient']} | {run['sweep'][0]['n_seizures']} | " + " | ".join(cell.get(t, "") for t in grid) + " |")
+        L.append(f"| {run['patient']} | {run['sweep'][0]['n_seizures']} | {run['n_folds']} | " + " | ".join(cell.get(t, "") for t in grid) + " |")
     open(os.path.join(out_dir, "README.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
     print(f"collected {len(runs)} runs -> {out_dir}")
 

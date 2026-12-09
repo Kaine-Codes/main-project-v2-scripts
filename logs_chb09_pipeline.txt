@@ -1,0 +1,135 @@
+﻿
+============================================================
+  Pipeline: chb09
+  seq_len=120  seq_stride=4  seed=42  feature_set=F
+  Feature set F: 10 features/channel, 80 total
+  Features: ['hjorth_activity', 'hjorth_mobility', 'hjorth_complexity', 'zero_crossing_rate', 'theta_alpha_ratio', 'higuchi_fd', 'gamma_beta_ratio', 'theta_beta_ratio', 'beta_alpha_ratio', 'kurtosis']
+  Window: 4.0s, stride: 2.0s, overlap: 0.5
+  Sequence: seq_len=120 (4.0 min of context), seq_stride=4
+  Filter: causal_iir
+  Labels: fuzzy/soft  (preictal 20 min ramp, ambiguous last 60s, postictal 10 min)
+  Cross-file labels: True
+  Raw normalization: none
+============================================================
+
+[1/7] Analyzing EDFs ...
+  Found 19 EDFs (3 with seizures, 4 total seizures, 276s ictal)
+
+[2/7] Splitting EDFs (70% / 15% / 15%) ...
+  NOTE: Moved a seizure EDF from train->val to guarantee seizure representation.
+
+  TRAIN (12 EDFs):
+    Files: ['chb09_01.edf', 'chb09_02.edf', 'chb09_03.edf', 'chb09_04.edf', 'chb09_05.edf', 'chb09_06.edf', 'chb09_07.edf', 'chb09_09.edf', 'chb09_10.edf', 'chb09_11.edf', 'chb09_12.edf', 'chb09_13.edf']
+    Seizure files (1): ['chb09_06.edf']
+    Seizures: 1
+    Ictal duration: 64s (1.1 min)
+
+  VAL (4 EDFs):
+    Files: ['chb09_08.edf', 'chb09_14.edf', 'chb09_15.edf', 'chb09_16.edf']
+    Seizure files (1): ['chb09_08.edf']
+    Seizures: 2
+    Ictal duration: 150s (2.5 min)
+
+  TEST (3 EDFs):
+    Files: ['chb09_17.edf', 'chb09_18.edf', 'chb09_19.edf']
+    Seizure files (1): ['chb09_19.edf']
+    Seizures: 1
+    Ictal duration: 62s (1.0 min)
+
+[3/7] Raw normalization: NONE (skipping patient calibration)
+  Features will be extracted from filtered-but-unnormalized EEG.
+
+[4a/7] Processing TRAIN (12 EDFs) ...
+    chb09_01.edf: 973 sequences -> {'Interictal': 973}
+    chb09_02.edf: 1,770 sequences -> {'Interictal': 1770}
+    chb09_03.edf: 1,770 sequences -> {'Interictal': 1770}
+    chb09_04.edf: 1,772 sequences -> {'Interictal': 1772}
+    chb09_05.edf: 1,770 sequences -> {'Interictal': 1770}
+    chb09_06.edf: 1,770 sequences -> {'Interictal': 1612, 'Preictal': 68, 'Ictal': 15, 'Postictal': 75}
+    chb09_07.edf: 1,770 sequences -> {'Interictal': 1770}
+    chb09_09.edf: 1,770 sequences -> {'Interictal': 1770}
+    chb09_10.edf: 1,770 sequences -> {'Interictal': 1770}
+    chb09_11.edf: 1,770 sequences -> {'Interictal': 1770}
+    chb09_12.edf: 1,770 sequences -> {'Interictal': 1770}
+    chb09_13.edf: 1,771 sequences -> {'Interictal': 1771}
+  TRAIN (20,446 sequences):
+      Interictal:   20,288 ( 99.2%)
+        Preictal:       68 (  0.3%)
+           Ictal:       15 (  0.1%)
+       Postictal:       75 (  0.4%)
+
+[4b/7] Processing VAL (4 EDFs) ...
+    chb09_08.edf: 1,770 sequences -> {'Interictal': 1451, 'Preictal': 135, 'Ictal': 34, 'Postictal': 150}
+    chb09_14.edf: 1,772 sequences -> {'Interictal': 1772}
+    chb09_15.edf: 1,773 sequences -> {'Interictal': 1773}
+    chb09_16.edf: 1,669 sequences -> {'Interictal': 1669}
+  VAL (6,984 sequences):
+      Interictal:    6,665 ( 95.4%)
+        Preictal:      135 (  1.9%)
+           Ictal:       34 (  0.5%)
+       Postictal:      150 (  2.1%)
+
+[4c/7] Processing TEST (3 EDFs) ...
+    chb09_17.edf: 92 sequences -> {'Interictal': 92}
+    chb09_18.edf: 1,770 sequences -> {'Interictal': 1770}
+    chb09_19.edf: 683 sequences -> {'Interictal': 558, 'Preictal': 67, 'Ictal': 16, 'Postictal': 42}
+  TEST (2,545 sequences):
+      Interictal:    2,420 ( 95.1%)
+        Preictal:       67 (  2.6%)
+           Ictal:       16 (  0.6%)
+       Postictal:       42 (  1.7%)
+
+[5/7] Running sanity checks ...
+  Sanity checks passed (limited — no calibration to verify). ✓
+  Soft labels valid (rows sum to 1, argmax == hard label). ✓
+
+[6/7] Saving partitions ...
+  Saved 20,446 sequences of shape (120, 80) -> 4s_windows_chb09_noraw\chb09_train.npz
+  Saved 6,984 sequences of shape (120, 80) -> 4s_windows_chb09_noraw\chb09_val.npz
+  Saved 2,545 sequences of shape (120, 80) -> 4s_windows_chb09_noraw\chb09_test.npz
+
+[7/7] Undersampling Interictal + Postictal in TRAINING ...
+  BEFORE undersampling (20,446 sequences):
+      Interictal:   20,288 ( 99.2%)
+        Preictal:       68 (  0.3%)
+           Ictal:       15 (  0.1%)
+       Postictal:       75 (  0.4%)
+  Undersample Interictal target (auto): 68 (matching Preictal count)
+  AFTER Interictal undersampling (226 sequences):
+      Interictal:       68 ( 30.1%)
+        Preictal:       68 ( 30.1%)
+           Ictal:       15 (  6.6%)
+       Postictal:       75 ( 33.2%)
+  Undersample Postictal target (auto): 68 (matching Preictal count)
+  AFTER Postictal undersampling (219 sequences):
+      Interictal:       68 ( 31.1%)
+        Preictal:       68 ( 31.1%)
+           Ictal:       15 (  6.8%)
+       Postictal:       68 ( 31.1%)
+  Saved 219 sequences of shape (120, 80) -> 4s_windows_chb09_noraw\chb09_train_balanced.npz
+
+  Config saved -> 4s_windows_chb09_noraw\chb09_config.json
+
+============================================================
+  Pipeline complete for chb09
+============================================================
+
+  Output files:
+    4s_windows_chb09_noraw\chb09_train.npz          (20,446 sequences)
+    4s_windows_chb09_noraw\chb09_train_balanced.npz (219 sequences)
+    4s_windows_chb09_noraw\chb09_val.npz            (6,984 sequences)
+    4s_windows_chb09_noraw\chb09_test.npz           (2,545 sequences)
+    4s_windows_chb09_noraw\chb09_config.json
+
+  Next step — train TCN:
+    python eeg_tcn.py \
+      --train_npz 4s_windows_chb09_noraw\chb09_train_balanced.npz \
+      --val_npz   4s_windows_chb09_noraw\chb09_val.npz \
+      --test_npz  4s_windows_chb09_noraw\chb09_test.npz \
+      --class_weighting none \
+      --channel_sizes 32,32,48,48,64,64 --convs_per_block 1 --readout last --norm layer \
+      --seq_len 120 \
+      --soft_targets \
+      --in_channels 80 \
+      --epochs 50 --lr 1e-3 --batch_size 64
+

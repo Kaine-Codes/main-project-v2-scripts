@@ -104,7 +104,7 @@ class PipelineConfig:
     raw_normalization: str = 'baseline'
 
     # Channel set
-    channel_set: str = DEFAULT_CHANNEL_SET  # 'a' or 'b'
+    channel_set: str = DEFAULT_CHANNEL_SET  # 'c' (8 ch) by default
 
     @property
     def feature_stride_sec(self) -> float:
@@ -730,7 +730,7 @@ def parse_args():
     p.add_argument('--channel_set', type=str, default=DEFAULT_CHANNEL_SET,
                    choices=list(CHANNEL_SETS.keys()),
                    help="Channel set: a (original), b (temporal), c (8ch, exp_019-021), "
-                        "d (8ch, from channel_analysis_multi). Default: a")
+                        "d (8ch, from channel_analysis_multi). Default: c")
     p.add_argument('--exclude_files', nargs='+', default=[],
                    help="EDF files to leave out, e.g. chb08_14.edf to reproduce the 19-file 4s_windows_v4 build")
     return p.parse_args()

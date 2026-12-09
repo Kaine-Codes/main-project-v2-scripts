@@ -1,0 +1,322 @@
+﻿Seizure files (3): ['chb11_82.edf', 'chb11_92.edf', 'chb11_99.edf']
+Seizure-free files used (32): ['chb11_01.edf', 'chb11_02.edf', 'chb11_03.edf', 'chb11_04.edf', 'chb11_05.edf', 'chb11_06.edf', 'chb11_07.edf', 'chb11_08.edf', 'chb11_09.edf', 'chb11_10.edf', 'chb11_11.edf', 'chb11_12.edf', 'chb11_13.edf', 'chb11_14.edf', 'chb11_15.edf', 'chb11_16.edf', 'chb11_17.edf', 'chb11_18.edf', 'chb11_19.edf', 'chb11_24.edf', 'chb11_25.edf', 'chb11_26.edf', 'chb11_27.edf', 'chb11_53.edf', 'chb11_54.edf', 'chb11_55.edf', 'chb11_56.edf', 'chb11_58.edf', 'chb11_60.edf', 'chb11_61.edf', 'chb11_62.edf', 'chb11_63.edf']
+
+Extracting features for 35 recordings (n_jobs=2) ...
+  [chb11_82.edf] 250/1799 windows
+  [chb11_92.edf] 250/1799 windows
+  [chb11_82.edf] 500/1799 windows
+  [chb11_92.edf] 500/1799 windows
+  [chb11_82.edf] 750/1799 windows
+  [chb11_92.edf] 750/1799 windows
+  [chb11_82.edf] 1000/1799 windows
+  [chb11_92.edf] 1000/1799 windows
+  [chb11_82.edf] 1250/1799 windows
+  [chb11_92.edf] 1250/1799 windows
+  [chb11_82.edf] 1500/1799 windows
+  [chb11_92.edf] 1500/1799 windows
+  [chb11_82.edf] 1750/1799 windows
+  [chb11_92.edf] 1750/1799 windows
+  [chb11_82.edf] 1799/1799 windows
+  [chb11_82.edf] done in 76s
+  [chb11_92.edf] 1799/1799 windows
+  [chb11_92.edf] done in 76s
+  [chb11_99.edf] 250/1428 windows
+  [chb11_01.edf] 250/1798 windows
+  [chb11_99.edf] 500/1428 windows
+  [chb11_01.edf] 500/1798 windows
+  [chb11_99.edf] 750/1428 windows
+  [chb11_01.edf] 750/1798 windows
+  [chb11_99.edf] 1000/1428 windows
+  [chb11_01.edf] 1000/1798 windows
+  [chb11_99.edf] 1250/1428 windows
+  [chb11_01.edf] 1250/1798 windows
+  [chb11_99.edf] 1428/1428 windows
+  [chb11_99.edf] done in 60s
+  [chb11_01.edf] 1500/1798 windows
+  [chb11_02.edf] 250/1799 windows
+  [chb11_01.edf] 1750/1798 windows
+  [chb11_01.edf] 1798/1798 windows
+  [chb11_01.edf] done in 75s
+  [chb11_02.edf] 500/1799 windows
+  [chb11_03.edf] 250/1799 windows
+  [chb11_02.edf] 750/1799 windows
+  [chb11_03.edf] 500/1799 windows
+  [chb11_02.edf] 1000/1799 windows
+  [chb11_03.edf] 750/1799 windows
+  [chb11_02.edf] 1250/1799 windows
+  [chb11_03.edf] 1000/1799 windows
+  [chb11_02.edf] 1500/1799 windows
+  [chb11_03.edf] 1250/1799 windows
+  [chb11_02.edf] 1750/1799 windows
+  [chb11_02.edf] 1799/1799 windows
+  [chb11_02.edf] done in 77s
+  [chb11_03.edf] 1500/1799 windows
+  [chb11_04.edf] 250/1799 windows
+  [chb11_03.edf] 1750/1799 windows
+  [chb11_03.edf] 1799/1799 windows
+  [chb11_03.edf] done in 94s
+  [chb11_04.edf] 500/1799 windows
+  [chb11_05.edf] 250/1799 windows
+  [chb11_04.edf] 750/1799 windows
+  [chb11_05.edf] 500/1799 windows
+  [chb11_04.edf] 1000/1799 windows
+  [chb11_05.edf] 750/1799 windows
+  [chb11_04.edf] 1250/1799 windows
+  [chb11_05.edf] 1000/1799 windows
+  [chb11_04.edf] 1500/1799 windows
+  [chb11_05.edf] 1250/1799 windows
+  [chb11_04.edf] 1750/1799 windows
+  [chb11_04.edf] 1799/1799 windows
+  [chb11_04.edf] done in 154s
+  [chb11_05.edf] 1500/1799 windows
+  [chb11_06.edf] 250/1799 windows
+  [chb11_05.edf] 1750/1799 windows
+  [chb11_05.edf] 1799/1799 windows
+  [chb11_05.edf] done in 145s
+  [chb11_06.edf] 500/1799 windows
+  [chb11_07.edf] 250/1799 windows
+  [chb11_06.edf] 750/1799 windows
+  [chb11_07.edf] 500/1799 windows
+  [chb11_06.edf] 1000/1799 windows
+  [chb11_07.edf] 750/1799 windows
+  [chb11_06.edf] 1250/1799 windows
+  [chb11_07.edf] 1000/1799 windows
+  [chb11_06.edf] 1500/1799 windows
+  [chb11_07.edf] 1250/1799 windows
+  [chb11_06.edf] 1750/1799 windows
+  [chb11_06.edf] 1799/1799 windows
+  [chb11_06.edf] done in 143s
+  [chb11_07.edf] 1500/1799 windows
+  [chb11_08.edf] 250/1799 windows
+  [chb11_07.edf] 1750/1799 windows
+  [chb11_07.edf] 1799/1799 windows
+  [chb11_07.edf] done in 140s
+  [chb11_08.edf] 500/1799 windows
+  [chb11_09.edf] 250/1799 windows
+  [chb11_08.edf] 750/1799 windows
+  [chb11_09.edf] 500/1799 windows
+  [chb11_08.edf] 1000/1799 windows
+  [chb11_09.edf] 750/1799 windows
+  [chb11_08.edf] 1250/1799 windows
+  [chb11_09.edf] 1000/1799 windows
+  [chb11_08.edf] 1500/1799 windows
+  [chb11_09.edf] 1250/1799 windows
+  [chb11_08.edf] 1750/1799 windows
+  [chb11_08.edf] 1799/1799 windows
+  [chb11_08.edf] done in 81s
+  [chb11_09.edf] 1500/1799 windows
+  [chb11_10.edf] 250/1799 windows
+  [chb11_09.edf] 1750/1799 windows
+  [chb11_09.edf] 1799/1799 windows
+  [chb11_09.edf] done in 81s
+  [chb11_10.edf] 500/1799 windows
+  [chb11_11.edf] 250/1799 windows
+  [chb11_10.edf] 750/1799 windows
+  [chb11_11.edf] 500/1799 windows
+  [chb11_10.edf] 1000/1799 windows
+  [chb11_11.edf] 750/1799 windows
+  [chb11_10.edf] 1250/1799 windows
+  [chb11_11.edf] 1000/1799 windows
+  [chb11_10.edf] 1500/1799 windows
+  [chb11_11.edf] 1250/1799 windows
+  [chb11_10.edf] 1750/1799 windows
+  [chb11_10.edf] 1799/1799 windows
+  [chb11_10.edf] done in 86s
+  [chb11_11.edf] 1500/1799 windows
+  [chb11_12.edf] 250/1799 windows
+  [chb11_11.edf] 1750/1799 windows
+  [chb11_11.edf] 1799/1799 windows
+  [chb11_11.edf] done in 84s
+  [chb11_12.edf] 500/1799 windows
+  [chb11_13.edf] 250/1799 windows
+  [chb11_12.edf] 750/1799 windows
+  [chb11_13.edf] 500/1799 windows
+  [chb11_12.edf] 1000/1799 windows
+  [chb11_13.edf] 750/1799 windows
+  [chb11_12.edf] 1250/1799 windows
+  [chb11_13.edf] 1000/1799 windows
+  [chb11_12.edf] 1500/1799 windows
+  [chb11_13.edf] 1250/1799 windows
+  [chb11_12.edf] 1750/1799 windows
+  [chb11_12.edf] 1799/1799 windows
+  [chb11_12.edf] done in 76s
+  [chb11_13.edf] 1500/1799 windows
+  [chb11_14.edf] 250/1799 windows
+  [chb11_13.edf] 1750/1799 windows
+  [chb11_13.edf] 1799/1799 windows
+  [chb11_13.edf] done in 77s
+  [chb11_14.edf] 500/1799 windows
+  [chb11_15.edf] 250/1799 windows
+  [chb11_14.edf] 750/1799 windows
+  [chb11_15.edf] 500/1799 windows
+  [chb11_14.edf] 1000/1799 windows
+  [chb11_15.edf] 750/1799 windows
+  [chb11_14.edf] 1250/1799 windows
+  [chb11_15.edf] 1000/1799 windows
+  [chb11_14.edf] 1500/1799 windows
+  [chb11_15.edf] 1250/1799 windows
+  [chb11_14.edf] 1750/1799 windows
+  [chb11_14.edf] 1799/1799 windows
+  [chb11_14.edf] done in 83s
+  [chb11_15.edf] 1500/1799 windows
+  [chb11_16.edf] 250/1799 windows
+  [chb11_15.edf] 1750/1799 windows
+  [chb11_15.edf] 1799/1799 windows
+  [chb11_15.edf] done in 88s
+  [chb11_16.edf] 500/1799 windows
+  [chb11_17.edf] 250/1799 windows
+  [chb11_16.edf] 750/1799 windows
+  [chb11_17.edf] 500/1799 windows
+  [chb11_16.edf] 1000/1799 windows
+  [chb11_17.edf] 750/1799 windows
+  [chb11_16.edf] 1250/1799 windows
+  [chb11_17.edf] 1000/1799 windows
+  [chb11_16.edf] 1500/1799 windows
+  [chb11_17.edf] 1250/1799 windows
+  [chb11_16.edf] 1750/1799 windows
+  [chb11_16.edf] 1799/1799 windows
+  [chb11_16.edf] done in 85s
+  [chb11_17.edf] 1500/1799 windows
+  [chb11_18.edf] 250/1799 windows
+  [chb11_17.edf] 1750/1799 windows
+  [chb11_17.edf] 1799/1799 windows
+  [chb11_17.edf] done in 80s
+  [chb11_18.edf] 500/1799 windows
+  [chb11_19.edf] 250/1799 windows
+  [chb11_18.edf] 750/1799 windows
+  [chb11_19.edf] 500/1799 windows
+  [chb11_18.edf] 1000/1799 windows
+  [chb11_19.edf] 750/1799 windows
+  [chb11_18.edf] 1250/1799 windows
+  [chb11_19.edf] 1000/1799 windows
+  [chb11_18.edf] 1500/1799 windows
+  [chb11_19.edf] 1250/1799 windows
+  [chb11_18.edf] 1750/1799 windows
+  [chb11_18.edf] 1799/1799 windows
+  [chb11_18.edf] done in 75s
+  [chb11_19.edf] 1500/1799 windows
+  [chb11_24.edf] 250/1799 windows
+  [chb11_19.edf] 1750/1799 windows
+  [chb11_19.edf] 1799/1799 windows
+  [chb11_19.edf] done in 74s
+  [chb11_24.edf] 500/1799 windows
+  [chb11_25.edf] 250/1799 windows
+  [chb11_24.edf] 750/1799 windows
+  [chb11_25.edf] 500/1799 windows
+  [chb11_24.edf] 1000/1799 windows
+  [chb11_25.edf] 750/1799 windows
+  [chb11_24.edf] 1250/1799 windows
+  [chb11_25.edf] 1000/1799 windows
+  [chb11_24.edf] 1500/1799 windows
+  [chb11_25.edf] 1250/1799 windows
+  [chb11_24.edf] 1750/1799 windows
+  [chb11_24.edf] 1799/1799 windows
+  [chb11_24.edf] done in 113s
+  [chb11_25.edf] 1500/1799 windows
+  [chb11_26.edf] 250/1799 windows
+  [chb11_25.edf] 1750/1799 windows
+  [chb11_25.edf] 1799/1799 windows
+  [chb11_25.edf] done in 126s
+  [chb11_26.edf] 500/1799 windows
+  [chb11_27.edf] 250/1799 windows
+  [chb11_26.edf] 750/1799 windows
+  [chb11_27.edf] 500/1799 windows
+  [chb11_26.edf] 1000/1799 windows
+  [chb11_27.edf] 750/1799 windows
+  [chb11_26.edf] 1250/1799 windows
+  [chb11_27.edf] 1000/1799 windows
+  [chb11_26.edf] 1500/1799 windows
+  [chb11_27.edf] 1250/1799 windows
+  [chb11_26.edf] 1750/1799 windows
+  [chb11_26.edf] 1799/1799 windows
+  [chb11_26.edf] done in 129s
+  [chb11_27.edf] 1500/1799 windows
+  [chb11_53.edf] 250/1799 windows
+  [chb11_27.edf] 1750/1799 windows
+  [chb11_27.edf] 1799/1799 windows
+  [chb11_27.edf] done in 117s
+  [chb11_53.edf] 500/1799 windows
+  [chb11_54.edf] 250/1799 windows
+  [chb11_53.edf] 750/1799 windows
+  [chb11_54.edf] 500/1799 windows
+  [chb11_53.edf] 1000/1799 windows
+  [chb11_54.edf] 750/1799 windows
+  [chb11_53.edf] 1250/1799 windows
+  [chb11_54.edf] 1000/1799 windows
+  [chb11_53.edf] 1500/1799 windows
+  [chb11_54.edf] 1250/1799 windows
+  [chb11_53.edf] 1750/1799 windows
+  [chb11_53.edf] 1799/1799 windows
+  [chb11_53.edf] done in 75s
+  [chb11_54.edf] 1500/1799 windows
+  [chb11_55.edf] 250/1799 windows
+  [chb11_54.edf] 1750/1799 windows
+  [chb11_54.edf] 1799/1799 windows
+  [chb11_54.edf] done in 76s
+  [chb11_55.edf] 500/1799 windows
+  [chb11_56.edf] 250/1799 windows
+  [chb11_55.edf] 750/1799 windows
+  [chb11_56.edf] 500/1799 windows
+  [chb11_55.edf] 1000/1799 windows
+  [chb11_56.edf] 750/1799 windows
+  [chb11_55.edf] 1250/1799 windows
+  [chb11_56.edf] 1000/1799 windows
+  [chb11_55.edf] 1500/1799 windows
+  [chb11_56.edf] 1250/1799 windows
+  [chb11_55.edf] 1750/1799 windows
+  [chb11_55.edf] 1799/1799 windows
+  [chb11_55.edf] done in 74s
+  [chb11_56.edf] 1500/1799 windows
+  [chb11_58.edf] 250/1799 windows
+  [chb11_56.edf] 1750/1799 windows
+  [chb11_56.edf] 1799/1799 windows
+  [chb11_56.edf] done in 75s
+  [chb11_58.edf] 500/1799 windows
+  [chb11_60.edf] 250/1799 windows
+  [chb11_58.edf] 750/1799 windows
+  [chb11_60.edf] 500/1799 windows
+  [chb11_58.edf] 1000/1799 windows
+  [chb11_60.edf] 750/1799 windows
+  [chb11_58.edf] 1250/1799 windows
+  [chb11_60.edf] 1000/1799 windows
+  [chb11_58.edf] 1500/1799 windows
+  [chb11_60.edf] 1250/1799 windows
+  [chb11_58.edf] 1750/1799 windows
+  [chb11_58.edf] 1799/1799 windows
+  [chb11_58.edf] done in 92s
+  [chb11_60.edf] 1500/1799 windows
+  [chb11_61.edf] 250/1799 windows
+  [chb11_60.edf] 1750/1799 windows
+  [chb11_60.edf] 1799/1799 windows
+  [chb11_60.edf] done in 97s
+  [chb11_61.edf] 500/1799 windows
+  [chb11_61.edf] 750/1799 windows
+  [chb11_62.edf] 250/1799 windows
+  [chb11_62.edf] 500/1799 windows
+  [chb11_61.edf] 1000/1799 windows
+  [chb11_61.edf] 1250/1799 windows
+  [chb11_62.edf] 750/1799 windows
+  [chb11_61.edf] 1500/1799 windows
+  [chb11_62.edf] 1000/1799 windows
+  [chb11_61.edf] 1750/1799 windows
+  [chb11_62.edf] 1250/1799 windows
+  [chb11_61.edf] 1799/1799 windows
+  [chb11_61.edf] done in 107s
+  [chb11_62.edf] 1500/1799 windows
+  [chb11_63.edf] 250/1799 windows
+  [chb11_62.edf] 1750/1799 windows
+  [chb11_62.edf] 1799/1799 windows
+  [chb11_62.edf] done in 129s
+  [chb11_63.edf] 500/1799 windows
+  [chb11_63.edf] 750/1799 windows
+  [chb11_63.edf] 1000/1799 windows
+  [chb11_63.edf] 1250/1799 windows
+  [chb11_63.edf] 1500/1799 windows
+  [chb11_63.edf] 1750/1799 windows
+  [chb11_63.edf] 1799/1799 windows
+  [chb11_63.edf] done in 131s
+
+Computing statistics, effect sizes and correlations ...
+
+DONE in 29.2 min. Outputs in channel_analysis_out/chb11
+  start with: channel_analysis_out/chb11\channel_analysis_report.md

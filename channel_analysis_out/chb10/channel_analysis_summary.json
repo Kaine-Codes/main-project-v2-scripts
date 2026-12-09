@@ -1,0 +1,534 @@
+{
+  "script_version": "1.0",
+  "generated": "2026-12-08 01:11",
+  "patient": "chb10",
+  "config": {
+    "win_sec": 4.0,
+    "overlap": 0.5,
+    "feature_set": "F",
+    "preictal_sec": 1200.0,
+    "postictal_sec": 600.0,
+    "skip_start_sec": 30.0,
+    "guard_sec": 0.0,
+    "sfreq": 256.0
+  },
+  "cli": {
+    "patient_dir": "D:/main_project/ic_project/ecg_data_folder/chb10",
+    "summary": null,
+    "outdir": "channel_analysis_out/chb10",
+    "mode": "exploratory",
+    "folds_json": null,
+    "seizure_files": null,
+    "normal_files": null,
+    "n_normal_files": 0,
+    "min_normal_usable_frac": 0.8,
+    "win_sec": 4.0,
+    "overlap": 0.5,
+    "feature_set": "F",
+    "preictal_min": 20.0,
+    "postictal_min": 10.0,
+    "skip_start_sec": 30.0,
+    "interictal_guard_min": 0.0,
+    "target_sfreq": 256.0,
+    "min_effect": 0.33,
+    "corr_thr": 0.75,
+    "n_select": 8,
+    "top_k_features": 3,
+    "n_jobs": 2,
+    "recompute": false,
+    "no_plots": false
+  },
+  "seizure_files": [
+    "chb10_12.edf",
+    "chb10_20.edf",
+    "chb10_27.edf",
+    "chb10_30.edf",
+    "chb10_31.edf",
+    "chb10_38.edf",
+    "chb10_89.edf"
+  ],
+  "normal_files": [
+    "chb10_01.edf",
+    "chb10_02.edf",
+    "chb10_03.edf",
+    "chb10_04.edf",
+    "chb10_05.edf",
+    "chb10_06.edf",
+    "chb10_07.edf",
+    "chb10_08.edf",
+    "chb10_13.edf",
+    "chb10_14.edf",
+    "chb10_15.edf",
+    "chb10_16.edf",
+    "chb10_17.edf",
+    "chb10_18.edf",
+    "chb10_19.edf",
+    "chb10_21.edf",
+    "chb10_22.edf",
+    "chb10_28.edf"
+  ],
+  "seizures": {
+    "chb10_12.edf": [
+      [
+        6313.0,
+        6348.0
+      ]
+    ],
+    "chb10_20.edf": [
+      [
+        6888.0,
+        6958.0
+      ]
+    ],
+    "chb10_27.edf": [
+      [
+        2382.0,
+        2447.0
+      ]
+    ],
+    "chb10_30.edf": [
+      [
+        3021.0,
+        3079.0
+      ]
+    ],
+    "chb10_31.edf": [
+      [
+        3801.0,
+        3877.0
+      ]
+    ],
+    "chb10_38.edf": [
+      [
+        4618.0,
+        4707.0
+      ]
+    ],
+    "chb10_89.edf": [
+      [
+        1383.0,
+        1437.0
+      ]
+    ]
+  },
+  "eligible_channels_all_seizure_files": [
+    "FP1-F7",
+    "F7-T7",
+    "T7-P7",
+    "P7-O1",
+    "FP1-F3",
+    "F3-C3",
+    "C3-P3",
+    "P3-O1",
+    "FP2-F4",
+    "F4-C4",
+    "C4-P4",
+    "P4-O2",
+    "FP2-F8",
+    "F8-T8",
+    "T8-P8-0",
+    "P8-O2",
+    "FZ-CZ",
+    "CZ-PZ",
+    "P7-T7",
+    "T7-FT9",
+    "FT9-FT10",
+    "FT10-T8",
+    "T8-P8-1"
+  ],
+  "channels_missing_somewhere": {},
+  "renamed_duplicates_present_in": {
+    "chb10_12.edf": [
+      "T8-P8-0",
+      "T8-P8-1"
+    ],
+    "chb10_20.edf": [
+      "T8-P8-0",
+      "T8-P8-1"
+    ],
+    "chb10_27.edf": [
+      "T8-P8-0",
+      "T8-P8-1"
+    ],
+    "chb10_30.edf": [
+      "T8-P8-0",
+      "T8-P8-1"
+    ],
+    "chb10_31.edf": [
+      "T8-P8-0",
+      "T8-P8-1"
+    ],
+    "chb10_38.edf": [
+      "T8-P8-0",
+      "T8-P8-1"
+    ],
+    "chb10_89.edf": [
+      "T8-P8-0",
+      "T8-P8-1"
+    ],
+    "chb10_01.edf": [
+      "T8-P8-0",
+      "T8-P8-1"
+    ],
+    "chb10_02.edf": [
+      "T8-P8-0",
+      "T8-P8-1"
+    ],
+    "chb10_03.edf": [
+      "T8-P8-0",
+      "T8-P8-1"
+    ],
+    "chb10_04.edf": [
+      "T8-P8-0",
+      "T8-P8-1"
+    ],
+    "chb10_05.edf": [
+      "T8-P8-0",
+      "T8-P8-1"
+    ],
+    "chb10_06.edf": [
+      "T8-P8-0",
+      "T8-P8-1"
+    ],
+    "chb10_07.edf": [
+      "T8-P8-0",
+      "T8-P8-1"
+    ],
+    "chb10_08.edf": [
+      "T8-P8-0",
+      "T8-P8-1"
+    ],
+    "chb10_13.edf": [
+      "T8-P8-0",
+      "T8-P8-1"
+    ],
+    "chb10_14.edf": [
+      "T8-P8-0",
+      "T8-P8-1"
+    ],
+    "chb10_15.edf": [
+      "T8-P8-0",
+      "T8-P8-1"
+    ],
+    "chb10_16.edf": [
+      "T8-P8-0",
+      "T8-P8-1"
+    ],
+    "chb10_17.edf": [
+      "T8-P8-0",
+      "T8-P8-1"
+    ],
+    "chb10_18.edf": [
+      "T8-P8-0",
+      "T8-P8-1"
+    ],
+    "chb10_19.edf": [
+      "T8-P8-0",
+      "T8-P8-1"
+    ],
+    "chb10_21.edf": [
+      "T8-P8-0",
+      "T8-P8-1"
+    ],
+    "chb10_22.edf": [
+      "T8-P8-0",
+      "T8-P8-1"
+    ],
+    "chb10_28.edf": [
+      "T8-P8-0",
+      "T8-P8-1"
+    ]
+  },
+  "results": {
+    "mode": "exploratory",
+    "exploratory": {
+      "ranking_top10": [
+        {
+          "rank": 1,
+          "channel": "FZ-CZ",
+          "score_top": 0.11250133631090638,
+          "consistency_top": 0.23809523809523805,
+          "best_features": "hjorth_mobility,zero_crossing_rate,gamma_beta_ratio"
+        },
+        {
+          "rank": 2,
+          "channel": "F3-C3",
+          "score_top": 0.08429052984272993,
+          "consistency_top": 0.09523809523809523,
+          "best_features": "hjorth_mobility,zero_crossing_rate,gamma_beta_ratio"
+        },
+        {
+          "rank": 3,
+          "channel": "F4-C4",
+          "score_top": 0.0838188885380982,
+          "consistency_top": 0.09523809523809523,
+          "best_features": "hjorth_mobility,zero_crossing_rate,theta_alpha_ratio"
+        },
+        {
+          "rank": 4,
+          "channel": "C3-P3",
+          "score_top": 0.06666204265726397,
+          "consistency_top": 0.0,
+          "best_features": "hjorth_mobility,zero_crossing_rate,kurtosis"
+        },
+        {
+          "rank": 5,
+          "channel": "FP1-F3",
+          "score_top": 0.05780806414394421,
+          "consistency_top": 0.19047619047619047,
+          "best_features": "zero_crossing_rate,hjorth_mobility,gamma_beta_ratio"
+        },
+        {
+          "rank": 6,
+          "channel": "CZ-PZ",
+          "score_top": 0.03318057169269092,
+          "consistency_top": 0.0,
+          "best_features": "hjorth_mobility,theta_alpha_ratio,zero_crossing_rate"
+        },
+        {
+          "rank": 7,
+          "channel": "FT10-T8",
+          "score_top": 0.027374756444338493,
+          "consistency_top": 0.23809523809523805,
+          "best_features": "zero_crossing_rate,beta_alpha_ratio,theta_beta_ratio"
+        },
+        {
+          "rank": 8,
+          "channel": "T7-P7",
+          "score_top": 0.013423486361427919,
+          "consistency_top": 0.047619047619047616,
+          "best_features": "kurtosis,beta_alpha_ratio,gamma_beta_ratio"
+        },
+        {
+          "rank": 9,
+          "channel": "P7-T7",
+          "score_top": 0.01340544034564306,
+          "consistency_top": 0.047619047619047616,
+          "best_features": "kurtosis,beta_alpha_ratio,gamma_beta_ratio"
+        },
+        {
+          "rank": 10,
+          "channel": "P8-O2",
+          "score_top": 0.012752135054054177,
+          "consistency_top": 0.14285714285714285,
+          "best_features": "beta_alpha_ratio,gamma_beta_ratio,higuchi_fd"
+        }
+      ],
+      "candidates": {
+        "top8_effect": {
+          "channels": [
+            "FZ-CZ",
+            "F3-C3",
+            "F4-C4",
+            "C3-P3",
+            "FP1-F3",
+            "CZ-PZ",
+            "FT10-T8",
+            "T7-P7"
+          ],
+          "description": "Top by primary score (excess pre-vs-inter effect x sign agreement), ignoring redundancy.",
+          "n_channels": 8,
+          "n_distinct_electrodes": 13,
+          "electrodes": [
+            "C3",
+            "C4",
+            "CZ",
+            "F3",
+            "F4",
+            "FP1",
+            "FT10",
+            "FZ",
+            "P3",
+            "P7",
+            "PZ",
+            "T7",
+            "T8"
+          ],
+          "mean_score_top": 0.059882459498925,
+          "mean_consistency_top": 0.11309523809523808,
+          "mean_pairwise_abs_r": 0.37065912595046885,
+          "max_pairwise_abs_r": 0.5921331174499924,
+          "all_channels_full_coverage": true,
+          "n_channels_with_features_above_null": 0,
+          "overlap_with_current_c": 3
+        },
+        "top8_consistency": {
+          "channels": [
+            "T8-P8-0",
+            "T8-P8-1",
+            "FZ-CZ",
+            "FT10-T8",
+            "F8-T8",
+            "FP1-F3",
+            "FP2-F8",
+            "P8-O2"
+          ],
+          "description": "Top by consistency across seizure files (sign agreement, |delta|>=min_effect, above null p95).",
+          "n_channels": 8,
+          "n_distinct_electrodes": 10,
+          "electrodes": [
+            "CZ",
+            "F3",
+            "F8",
+            "FP1",
+            "FP2",
+            "FT10",
+            "FZ",
+            "O2",
+            "P8",
+            "T8"
+          ],
+          "mean_score_top": 0.02973205678429643,
+          "mean_consistency_top": 0.22619047619047616,
+          "mean_pairwise_abs_r": 0.42042800619492743,
+          "max_pairwise_abs_r": 1.0,
+          "all_channels_full_coverage": true,
+          "n_channels_with_features_above_null": 0,
+          "overlap_with_current_c": 4
+        },
+        "top8_diverse": {
+          "channels": [
+            "FZ-CZ",
+            "F3-C3",
+            "F4-C4",
+            "C3-P3",
+            "FP1-F3",
+            "CZ-PZ",
+            "FT10-T8",
+            "T7-P7"
+          ],
+          "relaxed_fill": [],
+          "description": "Greedy by primary score, skipping channels with mean |Spearman r| >= 0.75 to an already selected one; 0 slot(s) filled by least-correlated remaining channel.",
+          "n_channels": 8,
+          "n_distinct_electrodes": 13,
+          "electrodes": [
+            "C3",
+            "C4",
+            "CZ",
+            "F3",
+            "F4",
+            "FP1",
+            "FT10",
+            "FZ",
+            "P3",
+            "P7",
+            "PZ",
+            "T7",
+            "T8"
+          ],
+          "mean_score_top": 0.059882459498925,
+          "mean_consistency_top": 0.11309523809523808,
+          "mean_pairwise_abs_r": 0.37065912595046885,
+          "max_pairwise_abs_r": 0.5921331174499924,
+          "all_channels_full_coverage": true,
+          "n_channels_with_features_above_null": 0,
+          "overlap_with_current_c": 3
+        },
+        "current_set_c_8ch": {
+          "channels": [
+            "FT10-T8",
+            "T7-FT9",
+            "T8-P8-0",
+            "T7-P7",
+            "F8-T8",
+            "P8-O2",
+            "FP1-F7",
+            "F4-C4"
+          ],
+          "description": "existing set in preprocess_chbmit.CHANNEL_SETS",
+          "n_channels": 8,
+          "n_distinct_electrodes": 12,
+          "electrodes": [
+            "C4",
+            "F4",
+            "F7",
+            "F8",
+            "FP1",
+            "FT10",
+            "FT9",
+            "O2",
+            "P7",
+            "P8",
+            "T7",
+            "T8"
+          ],
+          "mean_score_top": 0.02018897556112016,
+          "mean_consistency_top": 0.14285714285714285,
+          "mean_pairwise_abs_r": 0.42154176370262525,
+          "max_pairwise_abs_r": 0.6325637843127153,
+          "all_channels_full_coverage": true,
+          "n_channels_with_features_above_null": 0,
+          "overlap_with_current_c": 8
+        },
+        "current_set_a_5ch": {
+          "channels": [
+            "FP1-F7",
+            "F7-T7",
+            "FP2-F8",
+            "F8-T8",
+            "FZ-CZ"
+          ],
+          "description": "existing set in preprocess_chbmit.CHANNEL_SETS",
+          "n_channels": 5,
+          "n_distinct_electrodes": 8,
+          "electrodes": [
+            "CZ",
+            "F7",
+            "F8",
+            "FP1",
+            "FP2",
+            "FZ",
+            "T7",
+            "T8"
+          ],
+          "mean_score_top": 0.025791600835386407,
+          "mean_consistency_top": 0.15238095238095234,
+          "mean_pairwise_abs_r": 0.40887798988836754,
+          "max_pairwise_abs_r": 0.6073226398428019,
+          "all_channels_full_coverage": true,
+          "n_channels_with_features_above_null": 0,
+          "overlap_with_current_c": 2
+        },
+        "current_set_b_5ch": {
+          "channels": [
+            "FP1-F7",
+            "F8-T8",
+            "FT10-T8",
+            "T8-P8-0",
+            "T7-FT9"
+          ],
+          "description": "existing set in preprocess_chbmit.CHANNEL_SETS",
+          "n_channels": 5,
+          "n_distinct_electrodes": 8,
+          "electrodes": [
+            "F7",
+            "F8",
+            "FP1",
+            "FT10",
+            "FT9",
+            "P8",
+            "T7",
+            "T8"
+          ],
+          "mean_score_top": 0.010303458907076197,
+          "mean_consistency_top": 0.1714285714285714,
+          "mean_pairwise_abs_r": 0.47632298745652424,
+          "max_pairwise_abs_r": 0.6325637843127153,
+          "all_channels_full_coverage": true,
+          "n_channels_with_features_above_null": 0,
+          "overlap_with_current_c": 5
+        }
+      }
+    }
+  },
+  "caveats": [
+    "Only 5 seizures: rankings are descriptive; a one- or two-seizure difference is not evidence.",
+    "Exploratory results use all seizure files; they must not be reported as unbiased performance.",
+    "Window-level autocorrelation: no p-values reported; use spread across recordings.",
+    "Within-file interictal baseline is confounded by drift/sleep; the timing-matched null quantifies this.",
+    "High-frequency features in frontal/temporal channels can reflect muscle/eye artefact.",
+    "Whole-window labelling here differs from the centre-based soft labels used for training.",
+    "Channel quality of the CHB-MIT bipolar montage does not transfer 1:1 to ADS1299 wiring (shared electrodes need multiple inputs); n_distinct_electrodes is reported per set."
+  ],
+  "runtime_s": 2190.674886703491
+}

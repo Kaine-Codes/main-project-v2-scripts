@@ -1,0 +1,13 @@
+﻿[warn] fold1_chb11_92: skipped (never trained, e.g. 0 training Preictal in run_loso.py)
+
+[threshold analysis] chb11: 2 folds, seeds [42, 123, 2026], thresholds [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9], smooth_k=3 persist_n=1 SOP=20 min SPH=0 min ctx_zones=on
+  thr 0.10: sens 0.00+-0.00 (0.0/2)  FA/h 0.80+-0.10  lead n/a min  chance 0.23
+  thr 0.20: sens 0.50+-0.00 (1.0/2)  FA/h 1.87+-0.23  lead 10.1 min  chance 0.46
+  thr 0.30: sens 0.50+-0.00 (1.0/2)  FA/h 1.49+-0.14  lead 15.8 min  chance 0.39
+  thr 0.40: sens 0.50+-0.00 (1.0/2)  FA/h 1.18+-0.21  lead 18.5 min  chance 0.32
+  thr 0.50: sens 0.50+-0.00 (1.0/2)  FA/h 0.88+-0.25  lead 19.8 min  chance 0.26
+  thr 0.60: sens 0.50+-0.00 (1.0/2)  FA/h 0.56+-0.20  lead 14.9 min  chance 0.17
+  thr 0.70: sens 0.33+-0.29 (0.7/2)  FA/h 0.29+-0.05  lead 19.1 min  chance 0.09
+  thr 0.80: sens 0.33+-0.29 (0.7/2)  FA/h 0.11+-0.06  lead 3.5 min  chance 0.04
+  thr 0.90: sens 0.17+-0.29 (0.3/2)  FA/h 0.02+-0.03  lead 4.3 min  chance 0.01
+[threshold analysis] outputs -> results/loso_chb11\threshold_analysis  (README.md, fig_*.png, *.csv); confusion matrices also in results/loso_chb11\README.txt

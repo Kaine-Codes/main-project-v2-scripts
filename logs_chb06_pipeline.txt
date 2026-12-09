@@ -1,0 +1,137 @@
+﻿
+============================================================
+  Pipeline: chb06
+  seq_len=120  seq_stride=4  seed=42  feature_set=F
+  Feature set F: 10 features/channel, 80 total
+  Features: ['hjorth_activity', 'hjorth_mobility', 'hjorth_complexity', 'zero_crossing_rate', 'theta_alpha_ratio', 'higuchi_fd', 'gamma_beta_ratio', 'theta_beta_ratio', 'beta_alpha_ratio', 'kurtosis']
+  Window: 4.0s, stride: 2.0s, overlap: 0.5
+  Sequence: seq_len=120 (4.0 min of context), seq_stride=4
+  Filter: causal_iir
+  Labels: fuzzy/soft  (preictal 20 min ramp, ambiguous last 60s, postictal 10 min)
+  Cross-file labels: True
+  Raw normalization: none
+============================================================
+
+[1/7] Analyzing EDFs ...
+  Found 18 EDFs (7 with seizures, 10 total seizures, 153s ictal)
+
+[2/7] Splitting EDFs (70% / 15% / 15%) ...
+  NOTE: Moved a seizure EDF from train->val to guarantee seizure representation.
+
+  TRAIN (11 EDFs):
+    Files: ['chb06_01.edf', 'chb06_02.edf', 'chb06_03.edf', 'chb06_04.edf', 'chb06_05.edf', 'chb06_06.edf', 'chb06_07.edf', 'chb06_08.edf', 'chb06_09.edf', 'chb06_10.edf', 'chb06_12.edf']
+    Seizure files (4): ['chb06_01.edf', 'chb06_04.edf', 'chb06_09.edf', 'chb06_10.edf']
+    Seizures: 7
+    Ictal duration: 112s (1.9 min)
+
+  VAL (4 EDFs):
+    Files: ['chb06_13.edf', 'chb06_14.edf', 'chb06_15.edf', 'chb06_16.edf']
+    Seizure files (1): ['chb06_13.edf']
+    Seizures: 1
+    Ictal duration: 13s (0.2 min)
+
+  TEST (3 EDFs):
+    Files: ['chb06_17.edf', 'chb06_18.edf', 'chb06_24.edf']
+    Seizure files (2): ['chb06_18.edf', 'chb06_24.edf']
+    Seizures: 2
+    Ictal duration: 28s (0.5 min)
+
+[3/7] Raw normalization: NONE (skipping patient calibration)
+  Features will be extracted from filtered-but-unnormalized EEG.
+
+[4a/7] Processing TRAIN (11 EDFs) ...
+    chb06_01.edf: 1,774 sequences -> {'Interictal': 1318, 'Preictal': 203, 'Ictal': 28, 'Postictal': 225}
+    chb06_02.edf: +1 cross-file seizure zone(s) used for labels
+    chb06_02.edf: 1,770 sequences -> {'Interictal': 1770}
+    chb06_03.edf: +1 cross-file seizure zone(s) used for labels
+    chb06_03.edf: 1,770 sequences -> {'Interictal': 1738, 'Preictal': 32}
+    chb06_04.edf: 1,628 sequences -> {'Interictal': 1387, 'Preictal': 71, 'Ictal': 20, 'Postictal': 150}
+    chb06_05.edf: 1,770 sequences -> {'Interictal': 1770}
+    chb06_06.edf: 1,770 sequences -> {'Interictal': 1770}
+    chb06_07.edf: 1,770 sequences -> {'Interictal': 1770}
+    chb06_08.edf: 1,770 sequences -> {'Interictal': 1770}
+    chb06_09.edf: 1,770 sequences -> {'Interictal': 1618, 'Preictal': 67, 'Ictal': 10, 'Postictal': 75}
+    chb06_10.edf: 1,770 sequences -> {'Interictal': 1619, 'Preictal': 67, 'Ictal': 9, 'Postictal': 75}
+    chb06_12.edf: +1 cross-file seizure zone(s) used for labels
+    chb06_12.edf: 1,770 sequences -> {'Interictal': 1760, 'Preictal': 10}
+  TRAIN (19,332 sequences):
+      Interictal:   18,290 ( 94.6%)
+        Preictal:      450 (  2.3%)
+           Ictal:       67 (  0.3%)
+       Postictal:      525 (  2.7%)
+
+[4b/7] Processing VAL (4 EDFs) ...
+    chb06_13.edf: 1,770 sequences -> {'Interictal': 1660, 'Preictal': 26, 'Ictal': 9, 'Postictal': 75}
+    chb06_14.edf: 1,770 sequences -> {'Interictal': 1770}
+    chb06_15.edf: 1,770 sequences -> {'Interictal': 1770}
+    chb06_16.edf: 349 sequences -> {'Interictal': 349}
+  VAL (5,659 sequences):
+      Interictal:    5,549 ( 98.1%)
+        Preictal:       26 (  0.5%)
+           Ictal:        9 (  0.2%)
+       Postictal:       75 (  1.3%)
+
+[4c/7] Processing TEST (3 EDFs) ...
+    chb06_17.edf: 1,770 sequences -> {'Interictal': 1770}
+    chb06_18.edf: 961 sequences -> {'Interictal': 870, 'Preictal': 68, 'Ictal': 9, 'Postictal': 14}
+    chb06_24.edf: 1,770 sequences -> {'Interictal': 1618, 'Preictal': 67, 'Ictal': 10, 'Postictal': 75}
+  TEST (4,501 sequences):
+      Interictal:    4,258 ( 94.6%)
+        Preictal:      135 (  3.0%)
+           Ictal:       19 (  0.4%)
+       Postictal:       89 (  2.0%)
+
+[5/7] Running sanity checks ...
+  Sanity checks passed (limited — no calibration to verify). ✓
+  Soft labels valid (rows sum to 1, argmax == hard label). ✓
+
+[6/7] Saving partitions ...
+  Saved 19,332 sequences of shape (120, 80) -> 4s_windows_chb06_noraw\chb06_train.npz
+  Saved 5,659 sequences of shape (120, 80) -> 4s_windows_chb06_noraw\chb06_val.npz
+  Saved 4,501 sequences of shape (120, 80) -> 4s_windows_chb06_noraw\chb06_test.npz
+
+[7/7] Undersampling Interictal + Postictal in TRAINING ...
+  BEFORE undersampling (19,332 sequences):
+      Interictal:   18,290 ( 94.6%)
+        Preictal:      450 (  2.3%)
+           Ictal:       67 (  0.3%)
+       Postictal:      525 (  2.7%)
+  Undersample Interictal target (auto): 450 (matching Preictal count)
+  AFTER Interictal undersampling (1,492 sequences):
+      Interictal:      450 ( 30.2%)
+        Preictal:      450 ( 30.2%)
+           Ictal:       67 (  4.5%)
+       Postictal:      525 ( 35.2%)
+  Undersample Postictal target (auto): 450 (matching Preictal count)
+  AFTER Postictal undersampling (1,417 sequences):
+      Interictal:      450 ( 31.8%)
+        Preictal:      450 ( 31.8%)
+           Ictal:       67 (  4.7%)
+       Postictal:      450 ( 31.8%)
+  Saved 1,417 sequences of shape (120, 80) -> 4s_windows_chb06_noraw\chb06_train_balanced.npz
+
+  Config saved -> 4s_windows_chb06_noraw\chb06_config.json
+
+============================================================
+  Pipeline complete for chb06
+============================================================
+
+  Output files:
+    4s_windows_chb06_noraw\chb06_train.npz          (19,332 sequences)
+    4s_windows_chb06_noraw\chb06_train_balanced.npz (1,417 sequences)
+    4s_windows_chb06_noraw\chb06_val.npz            (5,659 sequences)
+    4s_windows_chb06_noraw\chb06_test.npz           (4,501 sequences)
+    4s_windows_chb06_noraw\chb06_config.json
+
+  Next step — train TCN:
+    python eeg_tcn.py \
+      --train_npz 4s_windows_chb06_noraw\chb06_train_balanced.npz \
+      --val_npz   4s_windows_chb06_noraw\chb06_val.npz \
+      --test_npz  4s_windows_chb06_noraw\chb06_test.npz \
+      --class_weighting none \
+      --channel_sizes 32,32,48,48,64,64 --convs_per_block 1 --readout last --norm layer \
+      --seq_len 120 \
+      --soft_targets \
+      --in_channels 80 \
+      --epochs 50 --lr 1e-3 --batch_size 64
+

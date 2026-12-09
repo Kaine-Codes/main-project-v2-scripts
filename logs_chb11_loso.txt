@@ -1,0 +1,699 @@
+﻿Experiment folder: results/loso_chb11
+alarm params: smooth_k=3 persist_n=1 window=20 min sph=0 min | cross-file zones: 0
+35 files, 3 seizure files, 3 folds, seeds [42, 123, 2026]
+  fold 0: test=['chb11_01.edf', 'chb11_02.edf', 'chb11_03.edf', 'chb11_04.edf', 'chb11_05.edf', 'chb11_06.edf', 'chb11_07.edf', 'chb11_08.edf', 'chb11_09.edf', 'chb11_10.edf', 'chb11_11.edf', 'chb11_82.edf']  val=['chb11_12.edf', 'chb11_13.edf', 'chb11_14.edf', 'chb11_15.edf', 'chb11_16.edf', 'chb11_17.edf', 'chb11_18.edf', 'chb11_19.edf', 'chb11_24.edf', 'chb11_25.edf', 'chb11_26.edf', 'chb11_92.edf']  (train 11 files)
+  fold 1: test=['chb11_12.edf', 'chb11_13.edf', 'chb11_14.edf', 'chb11_15.edf', 'chb11_16.edf', 'chb11_17.edf', 'chb11_18.edf', 'chb11_19.edf', 'chb11_24.edf', 'chb11_25.edf', 'chb11_26.edf', 'chb11_92.edf']  val=['chb11_27.edf', 'chb11_53.edf', 'chb11_54.edf', 'chb11_55.edf', 'chb11_56.edf', 'chb11_58.edf', 'chb11_60.edf', 'chb11_61.edf', 'chb11_62.edf', 'chb11_63.edf', 'chb11_99.edf']  (train 12 files)
+  fold 2: test=['chb11_27.edf', 'chb11_53.edf', 'chb11_54.edf', 'chb11_55.edf', 'chb11_56.edf', 'chb11_58.edf', 'chb11_60.edf', 'chb11_61.edf', 'chb11_62.edf', 'chb11_63.edf', 'chb11_99.edf']  val=['chb11_01.edf', 'chb11_02.edf', 'chb11_03.edf', 'chb11_04.edf', 'chb11_05.edf', 'chb11_06.edf', 'chb11_07.edf', 'chb11_08.edf', 'chb11_09.edf', 'chb11_10.edf', 'chb11_11.edf', 'chb11_82.edf']  (train 12 files)
+
+=== fold 0 (test seizure chb11_82.edf) train dist [4284, 68, 101, 75] -> balanced [68, 68, 101, 68]
+
+[warn] fold 1 (test chb11_92.edf) SKIPPED: 0 Preictal sequences in its training set, cannot train. Train dist [4954, 0, 11, 75]
+
+=== fold 2 (test seizure chb11_99.edf) train dist [4886, 68, 11, 75] -> balanced [68, 68, 11, 68]
+  [RobustScaler] Fitted on 25800 train samples, applied to 215 train + 5040 val windows
+
+--------------------------------------------------
+  TCN Architecture (6 blocks x 1 conv = 6 conv layers)
+--------------------------------------------------
+  Input features:     80 (custom)
+  Block    Channels  Dilation  RF contribution   Cumulative RF
+      0    80->32           1                2               3
+      1    32->32           2                4               7
+      2    32->48           4                8              15
+      3    48->48           8               16              31
+      4    48->64          16               32              63
+      5    64->64          32               64             127
+--------------------------------------------------
+  Kernel size:        3
+  Receptive field:    127 timesteps (conv only)
+  Conv type:          depthwise
+  Norm after convs:   layer
+  Readout:            last
+  Self-attention:     No
+  Trainable params:   23,940
+--------------------------------------------------
+
+  Receptive-field check: RF=127 steps vs seq_len=120 (6 depthwise conv layers, readout='last', norm='layer')
+    OK: RF covers the whole sequence; the extra 7 steps are just zero-padding (matched).
+Training class counts (hard labels): {0: 68, 1: 68, 2: 11, 3: 68}
+Soft targets ON: loss = cross-entropy against the soft label vectors (same gradients as the seniors' KL loss); metrics use argmax.
+Class weighting disabled (cfg.class_weighting='none') -- relying on undersampling alone for balance.
+LR Scheduler: None (Constant LR)
+Selection metric: macro_f1
+Training on cuda | model params: 23,940
+Epoch   1/50 | macro_f1=0.0951 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.0951 | LR=1.000e-03 | train_loss=1.8548 val_loss=1.5126 | 1.1s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed42\best_model.pth (macro_f1=0.0951)
+Epoch   2/50 | macro_f1=0.2373 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2373 | LR=1.000e-03 | train_loss=1.3100 val_loss=0.6423 | 0.4s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed42\best_model.pth (macro_f1=0.2373)
+Epoch   3/50 | macro_f1=0.2447 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2447 | LR=1.000e-03 | train_loss=1.1893 val_loss=0.4285 | 0.4s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed42\best_model.pth (macro_f1=0.2447)
+Epoch   4/50 | macro_f1=0.2425 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2425 | LR=1.000e-03 | train_loss=1.2143 val_loss=0.4930 | 0.4s
+Epoch   5/50 | macro_f1=0.2355 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2355 | LR=1.000e-03 | train_loss=1.0924 val_loss=0.6583 | 0.3s
+Epoch   6/50 | macro_f1=0.2264 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2264 | LR=1.000e-03 | train_loss=0.9881 val_loss=0.7781 | 0.3s
+Epoch   7/50 | macro_f1=0.2353 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2353 | LR=1.000e-03 | train_loss=0.9192 val_loss=0.7381 | 0.4s
+Epoch   8/50 | macro_f1=0.2415 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2415 | LR=1.000e-03 | train_loss=0.9657 val_loss=0.6386 | 0.4s
+Epoch   9/50 | macro_f1=0.2537 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2537 | LR=1.000e-03 | train_loss=0.8780 val_loss=0.5309 | 0.4s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed42\best_model.pth (macro_f1=0.2537)
+Epoch  10/50 | macro_f1=0.2592 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2592 | LR=1.000e-03 | train_loss=0.8575 val_loss=0.4820 | 0.4s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed42\best_model.pth (macro_f1=0.2592)
+Epoch  11/50 | macro_f1=0.2589 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2589 | LR=1.000e-03 | train_loss=0.7988 val_loss=0.4846 | 0.4s
+Epoch  12/50 | macro_f1=0.2561 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2561 | LR=1.000e-03 | train_loss=0.7688 val_loss=0.5003 | 0.3s
+Epoch  13/50 | macro_f1=0.2554 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2554 | LR=1.000e-03 | train_loss=0.7211 val_loss=0.4781 | 0.3s
+Epoch  14/50 | macro_f1=0.2586 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2586 | LR=1.000e-03 | train_loss=0.7097 val_loss=0.4374 | 0.3s
+Epoch  15/50 | macro_f1=0.2596 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2596 | LR=1.000e-03 | train_loss=0.6930 val_loss=0.3917 | 0.3s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed42\best_model.pth (macro_f1=0.2596)
+Epoch  16/50 | macro_f1=0.2667 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2667 | LR=1.000e-03 | train_loss=0.6584 val_loss=0.3483 | 0.4s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed42\best_model.pth (macro_f1=0.2667)
+Epoch  17/50 | macro_f1=0.2671 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2671 | LR=1.000e-03 | train_loss=0.6466 val_loss=0.3388 | 0.3s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed42\best_model.pth (macro_f1=0.2671)
+Epoch  18/50 | macro_f1=0.2694 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2694 | LR=1.000e-03 | train_loss=0.6020 val_loss=0.3289 | 0.3s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed42\best_model.pth (macro_f1=0.2694)
+Epoch  19/50 | macro_f1=0.2699 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2699 | LR=1.000e-03 | train_loss=0.5549 val_loss=0.3333 | 0.3s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed42\best_model.pth (macro_f1=0.2699)
+Epoch  20/50 | macro_f1=0.2704 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2704 | LR=1.000e-03 | train_loss=0.5304 val_loss=0.3425 | 0.4s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed42\best_model.pth (macro_f1=0.2704)
+Epoch  21/50 | macro_f1=0.2684 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2684 | LR=1.000e-03 | train_loss=0.5539 val_loss=0.3433 | 0.4s
+Epoch  22/50 | macro_f1=0.2753 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2753 | LR=1.000e-03 | train_loss=0.5279 val_loss=0.3100 | 0.3s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed42\best_model.pth (macro_f1=0.2753)
+Epoch  23/50 | macro_f1=0.2645 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2645 | LR=1.000e-03 | train_loss=0.5017 val_loss=0.2823 | 0.4s
+Epoch  24/50 | macro_f1=0.2658 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2658 | LR=1.000e-03 | train_loss=0.4645 val_loss=0.2696 | 0.4s
+Epoch  25/50 | macro_f1=0.2658 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2658 | LR=1.000e-03 | train_loss=0.4831 val_loss=0.2730 | 0.4s
+Epoch  26/50 | macro_f1=0.2652 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2652 | LR=1.000e-03 | train_loss=0.4092 val_loss=0.2731 | 0.4s
+Epoch  27/50 | macro_f1=0.2689 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2689 | LR=1.000e-03 | train_loss=0.4156 val_loss=0.2753 | 0.4s
+Epoch  28/50 | macro_f1=0.2806 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2806 | LR=1.000e-03 | train_loss=0.3987 val_loss=0.2657 | 0.3s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed42\best_model.pth (macro_f1=0.2806)
+Epoch  29/50 | macro_f1=0.2750 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2750 | LR=1.000e-03 | train_loss=0.4065 val_loss=0.2466 | 0.3s
+Epoch  30/50 | macro_f1=0.2719 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2719 | LR=1.000e-03 | train_loss=0.4102 val_loss=0.2426 | 0.3s
+Epoch  31/50 | macro_f1=0.2767 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2767 | LR=1.000e-03 | train_loss=0.3807 val_loss=0.2426 | 0.4s
+Epoch  32/50 | macro_f1=0.2762 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2762 | LR=1.000e-03 | train_loss=0.3949 val_loss=0.2439 | 0.4s
+Epoch  33/50 | macro_f1=0.2825 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2825 | LR=1.000e-03 | train_loss=0.3255 val_loss=0.2409 | 0.4s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed42\best_model.pth (macro_f1=0.2825)
+Epoch  34/50 | macro_f1=0.2862 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2862 | LR=1.000e-03 | train_loss=0.3132 val_loss=0.2367 | 0.3s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed42\best_model.pth (macro_f1=0.2862)
+Epoch  35/50 | macro_f1=0.3151 | preictal_f1=0.0000 ictal_f1=0.1053 | macro_f1=0.3151 | LR=1.000e-03 | train_loss=0.3239 val_loss=0.2358 | 0.3s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed42\best_model.pth (macro_f1=0.3151)
+Epoch  36/50 | macro_f1=0.3187 | preictal_f1=0.0000 ictal_f1=0.1000 | macro_f1=0.3187 | LR=1.000e-03 | train_loss=0.3325 val_loss=0.2299 | 0.4s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed42\best_model.pth (macro_f1=0.3187)
+Epoch  37/50 | macro_f1=0.3181 | preictal_f1=0.0000 ictal_f1=0.1000 | macro_f1=0.3181 | LR=1.000e-03 | train_loss=0.3098 val_loss=0.2200 | 0.3s
+Epoch  38/50 | macro_f1=0.3089 | preictal_f1=0.0000 ictal_f1=0.1000 | macro_f1=0.3089 | LR=1.000e-03 | train_loss=0.2888 val_loss=0.1977 | 0.3s
+Epoch  39/50 | macro_f1=0.3128 | preictal_f1=0.0000 ictal_f1=0.0952 | macro_f1=0.3128 | LR=1.000e-03 | train_loss=0.2924 val_loss=0.1978 | 0.3s
+Epoch  40/50 | macro_f1=0.3120 | preictal_f1=0.0000 ictal_f1=0.0952 | macro_f1=0.3120 | LR=1.000e-03 | train_loss=0.2841 val_loss=0.2140 | 0.4s
+Epoch  41/50 | macro_f1=0.3073 | preictal_f1=0.0000 ictal_f1=0.0952 | macro_f1=0.3073 | LR=1.000e-03 | train_loss=0.2824 val_loss=0.2239 | 0.4s
+Epoch  42/50 | macro_f1=0.3029 | preictal_f1=0.0000 ictal_f1=0.0909 | macro_f1=0.3029 | LR=1.000e-03 | train_loss=0.2887 val_loss=0.2182 | 0.4s
+Epoch  43/50 | macro_f1=0.2957 | preictal_f1=0.0000 ictal_f1=0.0909 | macro_f1=0.2957 | LR=1.000e-03 | train_loss=0.2859 val_loss=0.1936 | 0.3s
+Epoch  44/50 | macro_f1=0.2941 | preictal_f1=0.0000 ictal_f1=0.0800 | macro_f1=0.2941 | LR=1.000e-03 | train_loss=0.2781 val_loss=0.1938 | 0.4s
+Epoch  45/50 | macro_f1=0.2900 | preictal_f1=0.0000 ictal_f1=0.0769 | macro_f1=0.2900 | LR=1.000e-03 | train_loss=0.2818 val_loss=0.2203 | 0.3s
+Epoch  46/50 | macro_f1=0.3086 | preictal_f1=0.0000 ictal_f1=0.0714 | macro_f1=0.3086 | LR=1.000e-03 | train_loss=0.2735 val_loss=0.2345 | 0.3s
+Epoch  47/50 | macro_f1=0.2889 | preictal_f1=0.0000 ictal_f1=0.0667 | macro_f1=0.2889 | LR=1.000e-03 | train_loss=0.2688 val_loss=0.1996 | 0.4s
+Epoch  48/50 | macro_f1=0.2903 | preictal_f1=0.0000 ictal_f1=0.0690 | macro_f1=0.2903 | LR=1.000e-03 | train_loss=0.2759 val_loss=0.1886 | 0.4s
+Epoch  49/50 | macro_f1=0.2907 | preictal_f1=0.0000 ictal_f1=0.0741 | macro_f1=0.2907 | LR=1.000e-03 | train_loss=0.2684 val_loss=0.1954 | 0.4s
+Epoch  50/50 | macro_f1=0.2962 | preictal_f1=0.0000 ictal_f1=0.0833 | macro_f1=0.2962 | LR=1.000e-03 | train_loss=0.2480 val_loss=0.2056 | 0.4s
+
+Training complete. Best macro_f1=0.3187 at epoch 36. Weights saved to results/loso_chb11\fold2_chb11_99\seed42\best_model.pth
+  Saved per-sequence predictions -> results/loso_chb11\fold2_chb11_99\seed42\predictions_val.npz
+
+--- VALIDATION Evaluation (Best Model) ---
+
+Confusion Matrix:
+[[4645  268    8   33]
+ [   0    0    0    0]
+ [   7    2    1    1]
+ [  55    7    0   13]]
+
+Classification Report:
+                precision    recall  f1-score   support
+
+Interictal (0)       0.99      0.94      0.96      4954
+  Preictal (1)       0.00      0.00      0.00         0
+     Ictal (2)       0.11      0.09      0.10        11
+ Postictal (3)       0.28      0.17      0.21        75
+
+      accuracy                           0.92      5040
+     macro avg       0.34      0.30      0.32      5040
+  weighted avg       0.97      0.92      0.95      5040
+
+Per-class counts:
+            Class      True   Predicted
+   Interictal (0)      4954        4707
+     Preictal (1)         0         277
+        Ictal (2)        11           9
+    Postictal (3)        75          47
+python : 
+C:\Users\rosha\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\metrics\_classification.py:2939: 
+UserWarning: y_pred contains classes not in y_true
+At line:1 char:302
++ ... tch {} } }; python -X utf8 -u run_loso.py --data_dir 4s_windows_chb11 ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (C:\Users\rosha\...s not in y_true:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warnings.warn("y_pred contains classes not in y_true")
+
+  ╔══════════════════════════════════════════════╗
+  ║  Preictal  P=0.000  R=0.000  F1=0.000  	║
+  ║  Ictal     P=0.111  R=0.091  F1=0.100  	║
+  ╠══════════════════════════════════════════════╣
+  ║  Macro F1=0.3187  Bal Acc=0.4006       	║
+  ╚══════════════════════════════════════════════╝
+  Weighted F1:       0.9486
+--------------------------------------------------
+
+
+============================================================
+  FINAL TEST EVALUATION (held-out, untouched data)
+============================================================
+  [RobustScaler] Applied train-fitted scaler to the test set
+  Saved per-sequence predictions -> results/loso_chb11\fold2_chb11_99\seed42\predictions_test.npz
+
+--- TEST Evaluation (Best Model) ---
+
+Confusion Matrix:
+[[4024  178    9   73]
+ [  10   50    1    7]
+ [  10    9    5   77]
+ [  74    0    0    1]]
+
+Classification Report:
+                precision    recall  f1-score   support
+
+Interictal (0)       0.98      0.94      0.96      4284
+  Preictal (1)       0.21      0.74      0.33        68
+     Ictal (2)       0.33      0.05      0.09       101
+ Postictal (3)       0.01      0.01      0.01        75
+
+      accuracy                           0.90      4528
+     macro avg       0.38      0.43      0.35      4528
+  weighted avg       0.94      0.90      0.91      4528
+
+Per-class counts:
+            Class      True   Predicted
+   Interictal (0)      4284        4118
+     Preictal (1)        68         237
+        Ictal (2)       101          15
+    Postictal (3)        75         158
+
+  ╔══════════════════════════════════════════════╗
+  ║  Preictal  P=0.211  R=0.735  F1=0.328  	║
+  ║  Ictal     P=0.333  R=0.050  F1=0.086  	║
+  ╠══════════════════════════════════════════════╣
+  ║  Macro F1=0.3451  Bal Acc=0.4344       	║
+  ╚══════════════════════════════════════════════╝
+  Weighted F1:       0.9132
+--------------------------------------------------
+
+  Saved feature scaler -> results/loso_chb11\fold2_chb11_99\seed42\feature_scaler.pkl
+
+  Experiment artifacts saved to results/loso_chb11\fold2_chb11_99\seed42/
+    config.json, metrics.json, confusion_matrix.json, README.txt
+  seed 42 done in 26s
+  [RobustScaler] Fitted on 25800 train samples, applied to 215 train + 5040 val windows
+
+--------------------------------------------------
+  TCN Architecture (6 blocks x 1 conv = 6 conv layers)
+--------------------------------------------------
+  Input features:     80 (custom)
+  Block    Channels  Dilation  RF contribution   Cumulative RF
+      0    80->32           1                2               3
+      1    32->32           2                4               7
+      2    32->48           4                8              15
+      3    48->48           8               16              31
+      4    48->64          16               32              63
+      5    64->64          32               64             127
+--------------------------------------------------
+  Kernel size:        3
+  Receptive field:    127 timesteps (conv only)
+  Conv type:          depthwise
+  Norm after convs:   layer
+  Readout:            last
+  Self-attention:     No
+  Trainable params:   23,940
+--------------------------------------------------
+
+  Receptive-field check: RF=127 steps vs seq_len=120 (6 depthwise conv layers, readout='last', norm='layer')
+    OK: RF covers the whole sequence; the extra 7 steps are just zero-padding (matched).
+Training class counts (hard labels): {0: 68, 1: 68, 2: 11, 3: 68}
+Soft targets ON: loss = cross-entropy against the soft label vectors (same gradients as the seniors' KL loss); metrics use argmax.
+Class weighting disabled (cfg.class_weighting='none') -- relying on undersampling alone for balance.
+LR Scheduler: None (Constant LR)
+Selection metric: macro_f1
+Training on cuda | model params: 23,940
+Epoch   1/50 | macro_f1=0.2310 | preictal_f1=0.0000 ictal_f1=0.0063 | macro_f1=0.2310 | LR=1.000e-03 | train_loss=1.9181 val_loss=0.8562 | 0.3s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed123\best_model.pth (macro_f1=0.2310)
+Epoch   2/50 | macro_f1=0.2336 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2336 | LR=1.000e-03 | train_loss=1.5308 val_loss=0.7564 | 0.3s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed123\best_model.pth (macro_f1=0.2336)
+Epoch   3/50 | macro_f1=0.2285 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2285 | LR=1.000e-03 | train_loss=1.2652 val_loss=0.7500 | 0.4s
+Epoch   4/50 | macro_f1=0.2357 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2357 | LR=1.000e-03 | train_loss=1.1836 val_loss=0.6584 | 0.3s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed123\best_model.pth (macro_f1=0.2357)
+Epoch   5/50 | macro_f1=0.2436 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2436 | LR=1.000e-03 | train_loss=1.0441 val_loss=0.5829 | 0.4s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed123\best_model.pth (macro_f1=0.2436)
+Epoch   6/50 | macro_f1=0.2452 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2452 | LR=1.000e-03 | train_loss=0.9781 val_loss=0.5711 | 0.3s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed123\best_model.pth (macro_f1=0.2452)
+Epoch   7/50 | macro_f1=0.2471 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2471 | LR=1.000e-03 | train_loss=0.9108 val_loss=0.5583 | 0.4s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed123\best_model.pth (macro_f1=0.2471)
+Epoch   8/50 | macro_f1=0.2477 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2477 | LR=1.000e-03 | train_loss=0.8889 val_loss=0.5806 | 0.3s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed123\best_model.pth (macro_f1=0.2477)
+Epoch   9/50 | macro_f1=0.2500 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2500 | LR=1.000e-03 | train_loss=0.8687 val_loss=0.5341 | 0.4s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed123\best_model.pth (macro_f1=0.2500)
+Epoch  10/50 | macro_f1=0.2561 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2561 | LR=1.000e-03 | train_loss=0.8013 val_loss=0.4542 | 0.4s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed123\best_model.pth (macro_f1=0.2561)
+Epoch  11/50 | macro_f1=0.2648 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2648 | LR=1.000e-03 | train_loss=0.7582 val_loss=0.3934 | 0.4s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed123\best_model.pth (macro_f1=0.2648)
+Epoch  12/50 | macro_f1=0.2722 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2722 | LR=1.000e-03 | train_loss=0.7690 val_loss=0.3651 | 0.4s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed123\best_model.pth (macro_f1=0.2722)
+Epoch  13/50 | macro_f1=0.2767 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2767 | LR=1.000e-03 | train_loss=0.7479 val_loss=0.3696 | 0.3s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed123\best_model.pth (macro_f1=0.2767)
+Epoch  14/50 | macro_f1=0.2809 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2809 | LR=1.000e-03 | train_loss=0.6653 val_loss=0.3752 | 0.4s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed123\best_model.pth (macro_f1=0.2809)
+Epoch  15/50 | macro_f1=0.2833 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2833 | LR=1.000e-03 | train_loss=0.6507 val_loss=0.3593 | 0.4s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed123\best_model.pth (macro_f1=0.2833)
+Epoch  16/50 | macro_f1=0.2827 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2827 | LR=1.000e-03 | train_loss=0.6413 val_loss=0.3498 | 0.4s
+Epoch  17/50 | macro_f1=0.2885 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2885 | LR=1.000e-03 | train_loss=0.6050 val_loss=0.3172 | 0.3s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed123\best_model.pth (macro_f1=0.2885)
+Epoch  18/50 | macro_f1=0.2914 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2914 | LR=1.000e-03 | train_loss=0.5943 val_loss=0.2916 | 0.3s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed123\best_model.pth (macro_f1=0.2914)
+Epoch  19/50 | macro_f1=0.2945 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2945 | LR=1.000e-03 | train_loss=0.5670 val_loss=0.2710 | 0.3s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed123\best_model.pth (macro_f1=0.2945)
+Epoch  20/50 | macro_f1=0.2961 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2961 | LR=1.000e-03 | train_loss=0.5234 val_loss=0.2535 | 0.4s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed123\best_model.pth (macro_f1=0.2961)
+Epoch  21/50 | macro_f1=0.2889 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2889 | LR=1.000e-03 | train_loss=0.4893 val_loss=0.2659 | 0.3s
+Epoch  22/50 | macro_f1=0.2882 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2882 | LR=1.000e-03 | train_loss=0.5136 val_loss=0.2914 | 0.3s
+Epoch  23/50 | macro_f1=0.2880 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2880 | LR=1.000e-03 | train_loss=0.4529 val_loss=0.2736 | 0.3s
+Epoch  24/50 | macro_f1=0.2899 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2899 | LR=1.000e-03 | train_loss=0.4536 val_loss=0.2434 | 0.4s
+Epoch  25/50 | macro_f1=0.2872 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2872 | LR=1.000e-03 | train_loss=0.4152 val_loss=0.2589 | 0.3s
+Epoch  26/50 | macro_f1=0.2894 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2894 | LR=1.000e-03 | train_loss=0.4184 val_loss=0.2550 | 0.3s
+Epoch  27/50 | macro_f1=0.2891 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2891 | LR=1.000e-03 | train_loss=0.4597 val_loss=0.2365 | 0.3s
+Epoch  28/50 | macro_f1=0.2921 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2921 | LR=1.000e-03 | train_loss=0.4123 val_loss=0.2117 | 0.4s
+Epoch  29/50 | macro_f1=0.2944 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2944 | LR=1.000e-03 | train_loss=0.4018 val_loss=0.1886 | 0.3s
+Epoch  30/50 | macro_f1=0.2953 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2953 | LR=1.000e-03 | train_loss=0.3551 val_loss=0.1897 | 0.3s
+Epoch  31/50 | macro_f1=0.2915 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2915 | LR=1.000e-03 | train_loss=0.3705 val_loss=0.2158 | 0.3s
+Epoch  32/50 | macro_f1=0.2909 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2909 | LR=1.000e-03 | train_loss=0.3396 val_loss=0.2212 | 0.4s
+Epoch  33/50 | macro_f1=0.2931 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2931 | LR=1.000e-03 | train_loss=0.3377 val_loss=0.1947 | 0.3s
+Epoch  34/50 | macro_f1=0.2935 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2935 | LR=1.000e-03 | train_loss=0.3579 val_loss=0.1815 | 0.4s
+Epoch  35/50 | macro_f1=0.3327 | preictal_f1=0.0000 ictal_f1=0.1538 | macro_f1=0.3327 | LR=1.000e-03 | train_loss=0.3509 val_loss=0.1982 | 0.3s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed123\best_model.pth (macro_f1=0.3327)
+Epoch  36/50 | macro_f1=0.3331 | preictal_f1=0.0000 ictal_f1=0.1538 | macro_f1=0.3331 | LR=1.000e-03 | train_loss=0.3264 val_loss=0.1999 | 0.4s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed123\best_model.pth (macro_f1=0.3331)
+Epoch  37/50 | macro_f1=0.2904 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2904 | LR=1.000e-03 | train_loss=0.3056 val_loss=0.1825 | 0.3s
+Epoch  38/50 | macro_f1=0.3270 | preictal_f1=0.0000 ictal_f1=0.1429 | macro_f1=0.3270 | LR=1.000e-03 | train_loss=0.2955 val_loss=0.1749 | 0.3s
+Epoch  39/50 | macro_f1=0.3302 | preictal_f1=0.0000 ictal_f1=0.1429 | macro_f1=0.3302 | LR=1.000e-03 | train_loss=0.3022 val_loss=0.1690 | 0.3s
+Epoch  40/50 | macro_f1=0.3292 | preictal_f1=0.0000 ictal_f1=0.1429 | macro_f1=0.3292 | LR=1.000e-03 | train_loss=0.2664 val_loss=0.1717 | 0.4s
+Epoch  41/50 | macro_f1=0.3282 | preictal_f1=0.0000 ictal_f1=0.1429 | macro_f1=0.3282 | LR=1.000e-03 | train_loss=0.2841 val_loss=0.1798 | 0.4s
+Epoch  42/50 | macro_f1=0.3307 | preictal_f1=0.0000 ictal_f1=0.1429 | macro_f1=0.3307 | LR=1.000e-03 | train_loss=0.2902 val_loss=0.1755 | 0.3s
+Epoch  43/50 | macro_f1=0.3316 | preictal_f1=0.0000 ictal_f1=0.1429 | macro_f1=0.3316 | LR=1.000e-03 | train_loss=0.2634 val_loss=0.1795 | 0.3s
+Epoch  44/50 | macro_f1=0.3286 | preictal_f1=0.0000 ictal_f1=0.1429 | macro_f1=0.3286 | LR=1.000e-03 | train_loss=0.2715 val_loss=0.1737 | 0.3s
+Epoch  45/50 | macro_f1=0.3299 | preictal_f1=0.0000 ictal_f1=0.1429 | macro_f1=0.3299 | LR=1.000e-03 | train_loss=0.2524 val_loss=0.1757 | 0.3s
+Epoch  46/50 | macro_f1=0.3341 | preictal_f1=0.0000 ictal_f1=0.1429 | macro_f1=0.3341 | LR=1.000e-03 | train_loss=0.2605 val_loss=0.1692 | 0.4s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed123\best_model.pth (macro_f1=0.3341)
+Epoch  47/50 | macro_f1=0.3326 | preictal_f1=0.0000 ictal_f1=0.1429 | macro_f1=0.3326 | LR=1.000e-03 | train_loss=0.2672 val_loss=0.1746 | 0.3s
+Epoch  48/50 | macro_f1=0.3312 | preictal_f1=0.0000 ictal_f1=0.1429 | macro_f1=0.3312 | LR=1.000e-03 | train_loss=0.2476 val_loss=0.1732 | 0.3s
+Epoch  49/50 | macro_f1=0.3296 | preictal_f1=0.0000 ictal_f1=0.1429 | macro_f1=0.3296 | LR=1.000e-03 | train_loss=0.2379 val_loss=0.1782 | 0.3s
+Epoch  50/50 | macro_f1=0.3220 | preictal_f1=0.0000 ictal_f1=0.1429 | macro_f1=0.3220 | LR=1.000e-03 | train_loss=0.2762 val_loss=0.1803 | 0.3s
+
+Training complete. Best macro_f1=0.3341 at epoch 46. Weights saved to results/loso_chb11\fold2_chb11_99\seed123\best_model.pth
+  Saved per-sequence predictions -> results/loso_chb11\fold2_chb11_99\seed123\predictions_val.npz
+
+--- VALIDATION Evaluation (Best Model) ---
+
+Confusion Matrix:
+[[4825   93    2   34]
+ [   0    0    0    0]
+ [   6    4    1    0]
+ [  57    5    0   13]]
+
+Classification Report:
+                precision    recall  f1-score   support
+
+Interictal (0)       0.99      0.97      0.98      4954
+  Preictal (1)       0.00      0.00      0.00         0
+     Ictal (2)       0.33      0.09      0.14        11
+ Postictal (3)       0.28      0.17      0.21        75
+
+      accuracy                           0.96      5040
+     macro avg       0.40      0.31      0.33      5040
+  weighted avg       0.98      0.96      0.97      5040
+
+Per-class counts:
+            Class      True   Predicted
+   Interictal (0)      4954        4888
+     Preictal (1)         0         102
+        Ictal (2)        11           3
+    Postictal (3)        75          47
+C:\Users\rosha\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\metrics\_classification.py:2939: 
+UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+
+  ╔══════════════════════════════════════════════╗
+  ║  Preictal  P=0.000  R=0.000  F1=0.000  	║
+  ║  Ictal     P=0.333  R=0.091  F1=0.143  	║
+  ╠══════════════════════════════════════════════╣
+  ║  Macro F1=0.3341  Bal Acc=0.4127       	║
+  ╚══════════════════════════════════════════════╝
+  Weighted F1:       0.9672
+--------------------------------------------------
+
+
+============================================================
+  FINAL TEST EVALUATION (held-out, untouched data)
+============================================================
+  [RobustScaler] Applied train-fitted scaler to the test set
+  Saved per-sequence predictions -> results/loso_chb11\fold2_chb11_99\seed123\predictions_test.npz
+
+--- TEST Evaluation (Best Model) ---
+
+Confusion Matrix:
+[[4026   93    2  163]
+ [  17   43    1    7]
+ [  39    9   15   38]
+ [  68    0    0    7]]
+
+Classification Report:
+                precision    recall  f1-score   support
+
+Interictal (0)       0.97      0.94      0.95      4284
+  Preictal (1)       0.30      0.63      0.40        68
+     Ictal (2)       0.83      0.15      0.25       101
+ Postictal (3)       0.03      0.09      0.05        75
+
+      accuracy                           0.90      4528
+     macro avg       0.53      0.45      0.41      4528
+  weighted avg       0.94      0.90      0.92      4528
+
+Per-class counts:
+            Class      True   Predicted
+   Interictal (0)      4284        4150
+     Preictal (1)        68         145
+        Ictal (2)       101          18
+    Postictal (3)        75         215
+
+  ╔══════════════════════════════════════════════╗
+  ║  Preictal  P=0.297  R=0.632  F1=0.404  	║
+  ║  Ictal     P=0.833  R=0.149  F1=0.252  	║
+  ╠══════════════════════════════════════════════╣
+  ║  Macro F1=0.4147  Bal Acc=0.4535       	║
+  ╚══════════════════════════════════════════════╝
+  Weighted F1:       0.9157
+--------------------------------------------------
+
+  Saved feature scaler -> results/loso_chb11\fold2_chb11_99\seed123\feature_scaler.pkl
+
+  Experiment artifacts saved to results/loso_chb11\fold2_chb11_99\seed123/
+    config.json, metrics.json, confusion_matrix.json, README.txt
+  seed 123 done in 19s
+  [RobustScaler] Fitted on 25800 train samples, applied to 215 train + 5040 val windows
+
+--------------------------------------------------
+  TCN Architecture (6 blocks x 1 conv = 6 conv layers)
+--------------------------------------------------
+  Input features:     80 (custom)
+  Block    Channels  Dilation  RF contribution   Cumulative RF
+      0    80->32           1                2               3
+      1    32->32           2                4               7
+      2    32->48           4                8              15
+      3    48->48           8               16              31
+      4    48->64          16               32              63
+      5    64->64          32               64             127
+--------------------------------------------------
+  Kernel size:        3
+  Receptive field:    127 timesteps (conv only)
+  Conv type:          depthwise
+  Norm after convs:   layer
+  Readout:            last
+  Self-attention:     No
+  Trainable params:   23,940
+--------------------------------------------------
+
+  Receptive-field check: RF=127 steps vs seq_len=120 (6 depthwise conv layers, readout='last', norm='layer')
+    OK: RF covers the whole sequence; the extra 7 steps are just zero-padding (matched).
+Training class counts (hard labels): {0: 68, 1: 68, 2: 11, 3: 68}
+Soft targets ON: loss = cross-entropy against the soft label vectors (same gradients as the seniors' KL loss); metrics use argmax.
+Class weighting disabled (cfg.class_weighting='none') -- relying on undersampling alone for balance.
+LR Scheduler: None (Constant LR)
+Selection metric: macro_f1
+Training on cuda | model params: 23,940
+Epoch   1/50 | macro_f1=0.1308 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.1308 | LR=1.000e-03 | train_loss=1.7447 val_loss=1.3408 | 0.4s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed2026\best_model.pth (macro_f1=0.1308)
+Epoch   2/50 | macro_f1=0.2576 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2576 | LR=1.000e-03 | train_loss=1.3666 val_loss=0.7169 | 0.4s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed2026\best_model.pth (macro_f1=0.2576)
+Epoch   3/50 | macro_f1=0.2720 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2720 | LR=1.000e-03 | train_loss=1.2456 val_loss=0.6717 | 0.4s
+  -> new best model saved to results/loso_chb11\fold2_chb11_99\seed2026\best_model.pth (macro_f1=0.2720)
+Epoch   4/50 | macro_f1=0.2423 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2423 | LR=1.000e-03 | train_loss=1.1584 val_loss=0.7604 | 0.4s
+Epoch   5/50 | macro_f1=0.2335 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2335 | LR=1.000e-03 | train_loss=1.0466 val_loss=0.7820 | 0.3s
+Epoch   6/50 | macro_f1=0.2412 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2412 | LR=1.000e-03 | train_loss=1.0067 val_loss=0.6851 | 0.3s
+Epoch   7/50 | macro_f1=0.2456 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2456 | LR=1.000e-03 | train_loss=0.9059 val_loss=0.5531 | 0.4s
+Epoch   8/50 | macro_f1=0.2518 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2518 | LR=1.000e-03 | train_loss=0.8572 val_loss=0.4561 | 0.3s
+Epoch   9/50 | macro_f1=0.2471 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2471 | LR=1.000e-03 | train_loss=0.8207 val_loss=0.4064 | 0.3s
+Epoch  10/50 | macro_f1=0.2417 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2417 | LR=1.000e-03 | train_loss=0.8241 val_loss=0.4293 | 0.4s
+Epoch  11/50 | macro_f1=0.2444 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2444 | LR=1.000e-03 | train_loss=0.7449 val_loss=0.4390 | 0.4s
+Epoch  12/50 | macro_f1=0.2535 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2535 | LR=1.000e-03 | train_loss=0.7305 val_loss=0.4239 | 0.4s
+Epoch  13/50 | macro_f1=0.2525 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2525 | LR=1.000e-03 | train_loss=0.6815 val_loss=0.3909 | 0.4s
+Epoch  14/50 | macro_f1=0.2551 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2551 | LR=1.000e-03 | train_loss=0.6771 val_loss=0.3578 | 0.4s
+Epoch  15/50 | macro_f1=0.2543 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2543 | LR=1.000e-03 | train_loss=0.6607 val_loss=0.3324 | 0.3s
+Epoch  16/50 | macro_f1=0.2546 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2546 | LR=1.000e-03 | train_loss=0.6104 val_loss=0.3298 | 0.4s
+Epoch  17/50 | macro_f1=0.2504 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2504 | LR=1.000e-03 | train_loss=0.6050 val_loss=0.3358 | 0.3s
+Epoch  18/50 | macro_f1=0.2513 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2513 | LR=1.000e-03 | train_loss=0.5794 val_loss=0.3224 | 0.4s
+Epoch  19/50 | macro_f1=0.2530 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2530 | LR=1.000e-03 | train_loss=0.5575 val_loss=0.2858 | 0.3s
+Epoch  20/50 | macro_f1=0.2551 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2551 | LR=1.000e-03 | train_loss=0.5341 val_loss=0.2491 | 0.3s
+Epoch  21/50 | macro_f1=0.2548 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2548 | LR=1.000e-03 | train_loss=0.4810 val_loss=0.2587 | 0.3s
+Epoch  22/50 | macro_f1=0.2532 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2532 | LR=1.000e-03 | train_loss=0.4873 val_loss=0.2849 | 0.4s
+Epoch  23/50 | macro_f1=0.2528 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2528 | LR=1.000e-03 | train_loss=0.4875 val_loss=0.2976 | 0.4s
+Epoch  24/50 | macro_f1=0.2545 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2545 | LR=1.000e-03 | train_loss=0.4568 val_loss=0.2753 | 0.4s
+Epoch  25/50 | macro_f1=0.2543 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2543 | LR=1.000e-03 | train_loss=0.4317 val_loss=0.2654 | 0.3s
+Epoch  26/50 | macro_f1=0.2555 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2555 | LR=1.000e-03 | train_loss=0.4275 val_loss=0.2575 | 0.4s
+Epoch  27/50 | macro_f1=0.2557 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2557 | LR=1.000e-03 | train_loss=0.4071 val_loss=0.2610 | 0.3s
+Epoch  28/50 | macro_f1=0.2566 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2566 | LR=1.000e-03 | train_loss=0.3803 val_loss=0.2495 | 0.4s
+Epoch  29/50 | macro_f1=0.2563 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2563 | LR=1.000e-03 | train_loss=0.3715 val_loss=0.2546 | 0.4s
+Epoch  30/50 | macro_f1=0.2543 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2543 | LR=1.000e-03 | train_loss=0.3534 val_loss=0.2786 | 0.4s
+Epoch  31/50 | macro_f1=0.2534 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2534 | LR=1.000e-03 | train_loss=0.3378 val_loss=0.2856 | 0.4s
+Epoch  32/50 | macro_f1=0.2546 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2546 | LR=1.000e-03 | train_loss=0.3316 val_loss=0.2758 | 0.4s
+Epoch  33/50 | macro_f1=0.2564 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2564 | LR=1.000e-03 | train_loss=0.3300 val_loss=0.2635 | 0.4s
+Epoch  34/50 | macro_f1=0.2581 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2581 | LR=1.000e-03 | train_loss=0.3408 val_loss=0.2468 | 0.3s
+Epoch  35/50 | macro_f1=0.2589 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2589 | LR=1.000e-03 | train_loss=0.3220 val_loss=0.2379 | 0.4s
+Epoch  36/50 | macro_f1=0.2568 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2568 | LR=1.000e-03 | train_loss=0.3167 val_loss=0.2561 | 0.4s
+Epoch  37/50 | macro_f1=0.2540 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2540 | LR=1.000e-03 | train_loss=0.3089 val_loss=0.2751 | 0.4s
+Epoch  38/50 | macro_f1=0.2561 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2561 | LR=1.000e-03 | train_loss=0.2989 val_loss=0.2501 | 0.3s
+Epoch  39/50 | macro_f1=0.2583 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2583 | LR=1.000e-03 | train_loss=0.2895 val_loss=0.2273 | 0.4s
+Epoch  40/50 | macro_f1=0.2587 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2587 | LR=1.000e-03 | train_loss=0.2777 val_loss=0.2330 | 0.3s
+Epoch  41/50 | macro_f1=0.2577 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2577 | LR=1.000e-03 | train_loss=0.2604 val_loss=0.2525 | 0.3s
+Epoch  42/50 | macro_f1=0.2576 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2576 | LR=1.000e-03 | train_loss=0.2845 val_loss=0.2615 | 0.3s
+Epoch  43/50 | macro_f1=0.2589 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2589 | LR=1.000e-03 | train_loss=0.2875 val_loss=0.2436 | 0.3s
+Epoch  44/50 | macro_f1=0.2595 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2595 | LR=1.000e-03 | train_loss=0.2544 val_loss=0.2315 | 0.3s
+Epoch  45/50 | macro_f1=0.2584 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2584 | LR=1.000e-03 | train_loss=0.2645 val_loss=0.2364 | 0.4s
+Epoch  46/50 | macro_f1=0.2574 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2574 | LR=1.000e-03 | train_loss=0.2716 val_loss=0.2487 | 0.3s
+Epoch  47/50 | macro_f1=0.2589 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2589 | LR=1.000e-03 | train_loss=0.2529 val_loss=0.2280 | 0.3s
+Epoch  48/50 | macro_f1=0.2601 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2601 | LR=1.000e-03 | train_loss=0.2490 val_loss=0.2111 | 0.3s
+Epoch  49/50 | macro_f1=0.2595 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2595 | LR=1.000e-03 | train_loss=0.2748 val_loss=0.2247 | 0.3s
+Epoch  50/50 | macro_f1=0.2584 | preictal_f1=0.0000 ictal_f1=0.0000 | macro_f1=0.2584 | LR=1.000e-03 | train_loss=0.2721 val_loss=0.2417 | 0.4s
+
+Training complete. Best macro_f1=0.2720 at epoch 3. Weights saved to results/loso_chb11\fold2_chb11_99\seed2026\best_model.pth
+  Saved per-sequence predictions -> results/loso_chb11\fold2_chb11_99\seed2026\predictions_val.npz
+
+--- VALIDATION Evaluation (Best Model) ---
+
+Confusion Matrix:
+[[3985  881    2   86]
+ [   0    0    0    0]
+ [   3    8    0    0]
+ [  43   14    0   18]]
+
+Classification Report:
+                precision    recall  f1-score   support
+
+Interictal (0)       0.99      0.80      0.89      4954
+  Preictal (1)       0.00      0.00      0.00         0
+     Ictal (2)       0.00      0.00      0.00        11
+ Postictal (3)       0.17      0.24      0.20        75
+
+      accuracy                           0.79      5040
+     macro avg       0.29      0.26      0.27      5040
+  weighted avg       0.97      0.79      0.87      5040
+
+Per-class counts:
+            Class      True   Predicted
+   Interictal (0)      4954        4031
+     Preictal (1)         0         903
+        Ictal (2)        11           2
+    Postictal (3)        75         104
+C:\Users\rosha\AppData\Local\Programs\Python\Python312\Lib\site-packages\sklearn\metrics\_classification.py:2939: 
+UserWarning: y_pred contains classes not in y_true
+  warnings.warn("y_pred contains classes not in y_true")
+
+  ╔══════════════════════════════════════════════╗
+  ║  Preictal  P=0.000  R=0.000  F1=0.000  	║
+  ║  Ictal     P=0.000  R=0.000  F1=0.000  	║
+  ╠══════════════════════════════════════════════╣
+  ║  Macro F1=0.2720  Bal Acc=0.3481       	║
+  ╚══════════════════════════════════════════════╝
+  Weighted F1:       0.8749
+--------------------------------------------------
+
+
+============================================================
+  FINAL TEST EVALUATION (held-out, untouched data)
+============================================================
+  [RobustScaler] Applied train-fitted scaler to the test set
+  Saved per-sequence predictions -> results/loso_chb11\fold2_chb11_99\seed2026\predictions_test.npz
+
+--- TEST Evaluation (Best Model) ---
+
+Confusion Matrix:
+[[3929  263    0   92]
+ [  41   27    0    0]
+ [  82    2    0   17]
+ [  70    0    0    5]]
+
+Classification Report:
+                precision    recall  f1-score   support
+
+Interictal (0)       0.95      0.92      0.93      4284
+  Preictal (1)       0.09      0.40      0.15        68
+     Ictal (2)       0.00      0.00      0.00       101
+ Postictal (3)       0.04      0.07      0.05        75
+
+      accuracy                           0.87      4528
+     macro avg       0.27      0.35      0.28      4528
+  weighted avg       0.90      0.87      0.89      4528
+
+Per-class counts:
+            Class      True   Predicted
+   Interictal (0)      4284        4122
+     Preictal (1)        68         292
+        Ictal (2)       101           0 ⚠ ZERO PREDICTIONS
+    Postictal (3)        75         114
+
+  ╔══════════════════════════════════════════════╗
+  ║  Preictal  P=0.092  R=0.397  F1=0.150  	║
+  ║  Ictal     P=0.000  R=0.000  F1=0.000  	║
+  ╠══════════════════════════════════════════════╣
+  ║  Macro F1=0.2844  Bal Acc=0.3452       	║
+  ╚══════════════════════════════════════════════╝
+  Weighted F1:       0.8876
+
+  ⚠ WARNING: Model predicted ZERO samples for: Ictal (2)
+--------------------------------------------------
+
+  Saved feature scaler -> results/loso_chb11\fold2_chb11_99\seed2026\feature_scaler.pkl
+
+  Experiment artifacts saved to results/loso_chb11\fold2_chb11_99\seed2026/
+    config.json, metrics.json, confusion_matrix.json, README.txt
+  seed 2026 done in 19s
+
+========================================================================================================
+LOSO RESULTS  (3 folds; pooled over all test seizures per seed, mean +- SD over seeds; ens = one ensemble of the seeds)
+========================================================================================================
+
+[raw] seeds [42, 123, 2026]
+   thr    | strict sens        | +early-persist | FA/h          | early-pers FA | lead min (n detected/seed)
+   0.1    | 0.00+-0.00 (0.0/2) | 1.00 (+2.0)     | 0.80+-0.10   | 0.0           | nan (0.0)
+   0.2    | 0.50+-0.00 (1.0/2) | 1.00 (+1.0)     | 1.87+-0.23   | 0.0           | 10.1 (1.0)
+   0.3    | 0.50+-0.00 (1.0/2) | 1.00 (+1.0)     | 1.49+-0.14   | 0.0           | 15.8 (1.0)
+   0.4    | 0.50+-0.00 (1.0/2) | 1.00 (+1.0)     | 1.18+-0.21   | 0.3           | 18.5 (1.0)
+   0.5    | 0.50+-0.00 (1.0/2) | 0.83 (+0.7)     | 0.88+-0.25   | 0.0           | 19.8 (1.0)
+   0.6    | 0.50+-0.00 (1.0/2) | 0.83 (+0.7)     | 0.56+-0.20   | 0.0           | 14.9 (1.0)
+   0.7    | 0.33+-0.29 (0.7/2) | 0.67 (+0.7)     | 0.29+-0.05   | 0.0           | 19.1 (0.7)
+   0.8    | 0.33+-0.29 (0.7/2) | 0.50 (+0.3)     | 0.11+-0.06   | 0.0           | 3.5 (0.7)
+   0.9    | 0.17+-0.29 (0.3/2) | 0.33 (+0.3)     | 0.02+-0.03   | 0.0           | 4.3 (0.3)
+   val@0.25| 0.33+-0.29 (0.7/2) | 0.67 (+0.7)     | 0.23+-0.10   | 0.0           | 2.7 (0.7)
+   val@0.5| 0.33+-0.29 (0.7/2) | 0.67 (+0.7)     | 0.41+-0.22   | 0.0           | 12.9 (0.7)
+   val@1  | 0.33+-0.29 (0.7/2) | 0.67 (+0.7)     | 0.49+-0.13   | 0.0           | 19.2 (0.7)
+   3-class window macro-F1 at thr 0.5 (mean over folds, then seeds): 0.431 +- 0.043
+
+[ens] seeds [0]
+   thr    | strict sens        | +early-persist | FA/h          | early-pers FA | lead min (n detected/seed)
+   0.1    | 0.00+-0.00 (0.0/2) | 1.00 (+2.0)     | 0.88+-0.00   | 0.0           | nan (0.0)
+   0.2    | 0.50+-0.00 (1.0/2) | 1.00 (+1.0)     | 1.77+-0.00   | 0.0           | 8.9 (1.0)
+   0.3    | 0.50+-0.00 (1.0/2) | 1.00 (+1.0)     | 1.23+-0.00   | 0.0           | 12.3 (1.0)
+   0.4    | 0.50+-0.00 (1.0/2) | 1.00 (+1.0)     | 0.98+-0.00   | 0.0           | 19.9 (1.0)
+   0.5    | 0.50+-0.00 (1.0/2) | 1.00 (+1.0)     | 0.44+-0.00   | 0.0           | 19.8 (1.0)
+   0.6    | 0.50+-0.00 (1.0/2) | 1.00 (+1.0)     | 0.25+-0.00   | 0.0           | 19.7 (1.0)
+   0.7    | 0.50+-0.00 (1.0/2) | 1.00 (+1.0)     | 0.10+-0.00   | 0.0           | 4.6 (1.0)
+   0.8    | 0.00+-0.00 (0.0/2) | 0.00 (+0.0)     | 0.00+-0.00   | 0.0           | nan (0.0)
+   0.9    | 0.00+-0.00 (0.0/2) | 0.00 (+0.0)     | 0.00+-0.00   | 0.0           | nan (0.0)
+   val@0.25| 0.00+-0.00 (0.0/2) | 0.50 (+1.0)     | 0.05+-0.00   | 0.0           | nan (0.0)
+   val@0.5| 0.50+-0.00 (1.0/2) | 1.00 (+1.0)     | 0.20+-0.00   | 0.0           | 4.6 (1.0)
+   val@1  | 0.50+-0.00 (1.0/2) | 1.00 (+1.0)     | 0.39+-0.00   | 0.0           | 4.6 (1.0)
+   3-class window macro-F1 at thr 0.5 (mean over folds, then seeds): 0.452 +- 0.000
+
+[prior] seeds [42, 123, 2026]
+   thr    | strict sens        | +early-persist | FA/h          | early-pers FA | lead min (n detected/seed)
+   0.1    | 0.17+-0.29 (0.3/2) | 0.33 (+0.3)     | 0.20+-0.23   | 0.0           | 18.5 (0.3)
+   0.2    | 0.00+-0.00 (0.0/2) | 0.17 (+0.3)     | 0.18+-0.31   | 0.0           | nan (0.0)
+   0.3    | 0.00+-0.00 (0.0/2) | 0.00 (+0.0)     | 0.10+-0.17   | 0.0           | nan (0.0)
+   0.4    | 0.00+-0.00 (0.0/2) | 0.00 (+0.0)     | 0.02+-0.03   | 0.0           | nan (0.0)
+   0.5    | 0.00+-0.00 (0.0/2) | 0.00 (+0.0)     | 0.00+-0.00   | 0.0           | nan (0.0)
+   0.6    | 0.00+-0.00 (0.0/2) | 0.00 (+0.0)     | 0.00+-0.00   | 0.0           | nan (0.0)
+   0.7    | 0.00+-0.00 (0.0/2) | 0.00 (+0.0)     | 0.00+-0.00   | 0.0           | nan (0.0)
+   0.8    | 0.00+-0.00 (0.0/2) | 0.00 (+0.0)     | 0.00+-0.00   | 0.0           | nan (0.0)
+   0.9    | 0.00+-0.00 (0.0/2) | 0.00 (+0.0)     | 0.00+-0.00   | 0.0           | nan (0.0)
+   val@0.25| 0.00+-0.00 (0.0/2) | 0.00 (+0.0)     | 0.00+-0.00   | 0.0           | nan (0.0)
+   val@0.5| 0.00+-0.00 (0.0/2) | 0.17 (+0.3)     | 0.16+-0.28   | 0.0           | nan (0.0)
+   val@1  | 0.00+-0.00 (0.0/2) | 0.17 (+0.3)     | 0.16+-0.28   | 0.0           | nan (0.0)
+   3-class window macro-F1 at thr 0.5 (mean over folds, then seeds): 0.463 +- 0.014
+
+   val@X rows: per-fold threshold chosen on that fold's VALIDATION predictions for a budget of X false alarms/h, frozen before test. Chosen thresholds [raw]:
+     val@0.25: fold0: [0.7, 0.8, 0.7]  fold2: [0.9, 0.8, 0.7]
+     val@0.5: fold0: [0.6, 0.8, 0.6]  fold2: [0.8, 0.7, 0.7]
+     val@1: fold0: [0.6, 0.6, 0.6]  fold2: [0.7, 0.6, 0.7]
+
+Per-seizure outcomes (strict rule): hit / early-persisting / miss over seeds; leads in minutes:
+   [raw thr 0.5] chb11_82.edf: hit 0 / early-pers. 2 / miss 1   leads []
+   [raw thr 0.5] chb11_99.edf: hit 3 / early-pers. 0 / miss 0   leads [19.7, 19.9, 19.8]
+   [raw val@0.25] chb11_82.edf: hit 0 / early-pers. 2 / miss 1   leads []
+   [raw val@0.25] chb11_99.edf: hit 2 / early-pers. 0 / miss 1   leads [4.3, 1.0]
+   [raw val@0.5] chb11_82.edf: hit 0 / early-pers. 2 / miss 1   leads []
+   [raw val@0.5] chb11_99.edf: hit 2 / early-pers. 0 / miss 1   leads [6.1, 19.7]
+   [raw val@1] chb11_82.edf: hit 0 / early-pers. 2 / miss 1   leads []
+   [raw val@1] chb11_99.edf: hit 2 / early-pers. 0 / miss 1   leads [18.6, 19.8]
+   [ens thr 0.5] chb11_82.edf: hit 0 / early-pers. 1 / miss 0   leads []
+   [ens thr 0.5] chb11_99.edf: hit 1 / early-pers. 0 / miss 0   leads [19.8]
+   [ens val@0.25] chb11_82.edf: hit 0 / early-pers. 1 / miss 0   leads []
+   [ens val@0.25] chb11_99.edf: hit 0 / early-pers. 0 / miss 1   leads []
+   [ens val@0.5] chb11_82.edf: hit 0 / early-pers. 1 / miss 0   leads []
+   [ens val@0.5] chb11_99.edf: hit 1 / early-pers. 0 / miss 0   leads [4.6]
+   [ens val@1] chb11_82.edf: hit 0 / early-pers. 1 / miss 0   leads []
+   [ens val@1] chb11_99.edf: hit 1 / early-pers. 0 / miss 0   leads [4.6]
+
+False alarms at thr 0.5 [raw]: same time in several seeds = systematic, not seed noise
+   chb11_01.edf t~ 33 min  seeds [42]  no seizure in file
+   chb11_01.edf t~ 34 min  seeds [123]  no seizure in file
+   chb11_01.edf t~ 35 min  seeds [2026]  no seizure in file
+   chb11_02.edf t~ 11 min  seeds [42]  no seizure in file
+   chb11_02.edf t~ 12 min  seeds [123]  no seizure in file
+   chb11_02.edf t~ 31 min  seeds [42, 123]  no seizure in file
+   chb11_02.edf t~ 55 min  seeds [42]  no seizure in file
+   chb11_03.edf t~ 24 min  seeds [123, 2026]  no seizure in file
+   chb11_03.edf t~ 38 min  seeds [123]  no seizure in file
+   chb11_03.edf t~ 41 min  seeds [2026]  no seizure in file
+   chb11_04.edf t~  5 min  seeds [42, 123, 2026]  no seizure in file
+   chb11_04.edf t~ 24 min  seeds [123]  no seizure in file
+   chb11_04.edf t~ 40 min  seeds [2026]  no seizure in file
+   chb11_05.edf t~  5 min  seeds [42, 123]  no seizure in file
+   chb11_05.edf t~ 18 min  seeds [123, 2026]  no seizure in file
+   chb11_06.edf t~ 33 min  seeds [2026]  no seizure in file
+   chb11_06.edf t~ 47 min  seeds [123]  no seizure in file
+   chb11_08.edf t~ 27 min  seeds [2026]  no seizure in file
+   chb11_09.edf t~ 56 min  seeds [123, 2026]  no seizure in file
+   chb11_10.edf t~ 57 min  seeds [123, 2026]  no seizure in file
+   chb11_11.edf t~ 39 min  seeds [123, 2026]  no seizure in file
+   chb11_11.edf t~ 40 min  seeds [42]  no seizure in file
+   chb11_27.edf t~ 12 min  seeds [42]  no seizure in file
+   chb11_27.edf t~ 14 min  seeds [2026]  no seizure in file
+   chb11_27.edf t~ 24 min  seeds [2026]  no seizure in file
+   chb11_27.edf t~ 42 min  seeds [2026]  no seizure in file
+   chb11_27.edf t~ 60 min  seeds [2026]  no seizure in file
+   chb11_55.edf t~ 21 min  seeds [2026]  no seizure in file
+   chb11_55.edf t~ 41 min  seeds [42]  no seizure in file
+   chb11_55.edf t~ 42 min  seeds [123, 2026]  no seizure in file
+   chb11_55.edf t~ 60 min  seeds [123]  no seizure in file
+   chb11_56.edf t~ 11 min  seeds [2026]  no seizure in file
+   chb11_56.edf t~ 20 min  seeds [123]  no seizure in file
+   chb11_56.edf t~ 32 min  seeds [42]  no seizure in file
+   chb11_56.edf t~ 45 min  seeds [42, 2026]  no seizure in file
+   chb11_58.edf t~  6 min  seeds [2026]  no seizure in file
+   chb11_63.edf t~ 48 min  seeds [42, 2026]  no seizure in file
+   chb11_63.edf t~ 50 min  seeds [123]  no seizure in file
+   chb11_82.edf t~ 16 min  seeds [42, 123]  +11 min vs nearest onset
+   chb11_82.edf t~ 20 min  seeds [2026]  +15 min vs nearest onset
+   chb11_82.edf t~ 31 min  seeds [2026]  +26 min vs nearest onset
+
+Saved loso_summary.csv, loso_events.json (alarm timestamps), README.txt in results/loso_chb11
+results/loso_chb11\fold1_chb11_92 lacks test.npz / fold_config.json (written by run_loso.py)

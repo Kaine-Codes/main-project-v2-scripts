@@ -1,0 +1,191 @@
+{
+  "folds": [
+    {
+      "id": 0,
+      "test_seizure_file": "chb11_82.edf",
+      "train": [
+        "chb11_27.edf",
+        "chb11_53.edf",
+        "chb11_54.edf",
+        "chb11_55.edf",
+        "chb11_56.edf",
+        "chb11_58.edf",
+        "chb11_60.edf",
+        "chb11_61.edf",
+        "chb11_62.edf",
+        "chb11_63.edf",
+        "chb11_99.edf"
+      ],
+      "val": [
+        "chb11_12.edf",
+        "chb11_13.edf",
+        "chb11_14.edf",
+        "chb11_15.edf",
+        "chb11_16.edf",
+        "chb11_17.edf",
+        "chb11_18.edf",
+        "chb11_19.edf",
+        "chb11_24.edf",
+        "chb11_25.edf",
+        "chb11_26.edf",
+        "chb11_92.edf"
+      ],
+      "test": [
+        "chb11_01.edf",
+        "chb11_02.edf",
+        "chb11_03.edf",
+        "chb11_04.edf",
+        "chb11_05.edf",
+        "chb11_06.edf",
+        "chb11_07.edf",
+        "chb11_08.edf",
+        "chb11_09.edf",
+        "chb11_10.edf",
+        "chb11_11.edf",
+        "chb11_82.edf"
+      ]
+    },
+    {
+      "id": 1,
+      "test_seizure_file": "chb11_92.edf",
+      "train": [
+        "chb11_01.edf",
+        "chb11_02.edf",
+        "chb11_03.edf",
+        "chb11_04.edf",
+        "chb11_05.edf",
+        "chb11_06.edf",
+        "chb11_07.edf",
+        "chb11_08.edf",
+        "chb11_09.edf",
+        "chb11_10.edf",
+        "chb11_11.edf",
+        "chb11_82.edf"
+      ],
+      "val": [
+        "chb11_27.edf",
+        "chb11_53.edf",
+        "chb11_54.edf",
+        "chb11_55.edf",
+        "chb11_56.edf",
+        "chb11_58.edf",
+        "chb11_60.edf",
+        "chb11_61.edf",
+        "chb11_62.edf",
+        "chb11_63.edf",
+        "chb11_99.edf"
+      ],
+      "test": [
+        "chb11_12.edf",
+        "chb11_13.edf",
+        "chb11_14.edf",
+        "chb11_15.edf",
+        "chb11_16.edf",
+        "chb11_17.edf",
+        "chb11_18.edf",
+        "chb11_19.edf",
+        "chb11_24.edf",
+        "chb11_25.edf",
+        "chb11_26.edf",
+        "chb11_92.edf"
+      ]
+    },
+    {
+      "id": 2,
+      "test_seizure_file": "chb11_99.edf",
+      "train": [
+        "chb11_12.edf",
+        "chb11_13.edf",
+        "chb11_14.edf",
+        "chb11_15.edf",
+        "chb11_16.edf",
+        "chb11_17.edf",
+        "chb11_18.edf",
+        "chb11_19.edf",
+        "chb11_24.edf",
+        "chb11_25.edf",
+        "chb11_26.edf",
+        "chb11_92.edf"
+      ],
+      "val": [
+        "chb11_01.edf",
+        "chb11_02.edf",
+        "chb11_03.edf",
+        "chb11_04.edf",
+        "chb11_05.edf",
+        "chb11_06.edf",
+        "chb11_07.edf",
+        "chb11_08.edf",
+        "chb11_09.edf",
+        "chb11_10.edf",
+        "chb11_11.edf",
+        "chb11_82.edf"
+      ],
+      "test": [
+        "chb11_27.edf",
+        "chb11_53.edf",
+        "chb11_54.edf",
+        "chb11_55.edf",
+        "chb11_56.edf",
+        "chb11_58.edf",
+        "chb11_60.edf",
+        "chb11_61.edf",
+        "chb11_62.edf",
+        "chb11_63.edf",
+        "chb11_99.edf"
+      ]
+    }
+  ],
+  "args": {
+    "data_dir": "4s_windows_chb11_noraw",
+    "patient": "chb11",
+    "out_dir": "results/loso_chb11",
+    "results_dir": "results",
+    "summary": "D:\\main_project\\ic_project\\ecg_data_folder\\chb11\\chb11-summary.txt",
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "epochs": 50,
+    "batch_size": 64,
+    "lr": 0.001,
+    "channel_sizes": "32,32,48,48,64,64",
+    "conv": "depthwise",
+    "feature_scaling": "robust",
+    "class_weighting": "none",
+    "no_soft_targets": false,
+    "smooth_k": 3,
+    "fa_targets": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "persist_n": 1,
+    "sop_min": 20.0,
+    "sph_min": 0.0,
+    "no_ctx_zones": false,
+    "no_ensemble": false,
+    "inter_ratio": 1.0,
+    "post_ratio": 1.0,
+    "recalibrate": false,
+    "edf_dir": null,
+    "resume": true,
+    "only_eval": false,
+    "pred_dir": null,
+    "no_threshold_analysis": false,
+    "analysis_thr_grid": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "fa_context_thr": 0.5,
+    "soft_targets": true
+  }
+}

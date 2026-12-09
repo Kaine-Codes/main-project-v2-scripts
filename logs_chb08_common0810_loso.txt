@@ -1,0 +1,173 @@
+Experiment folder: results/loso_chb08_common0810
+alarm params: smooth_k=3 persist_n=1 window=20 min sph=0 min | cross-file zones: 4
+20 files, 5 seizure files, 5 folds, seeds [42, 123, 2026]
+  fold 0: test=['chb08_02.edf', 'chb08_03.edf', 'chb08_04.edf', 'chb08_10.edf']  val=['chb08_05.edf', 'chb08_12.edf', 'chb08_14.edf', 'chb08_15.edf']  (train 12 files)
+  fold 1: test=['chb08_05.edf', 'chb08_12.edf', 'chb08_14.edf', 'chb08_15.edf']  val=['chb08_11.edf', 'chb08_16.edf', 'chb08_17.edf', 'chb08_18.edf']  (train 12 files)
+  fold 2: test=['chb08_11.edf', 'chb08_16.edf', 'chb08_17.edf', 'chb08_18.edf']  val=['chb08_13.edf', 'chb08_19.edf', 'chb08_20.edf', 'chb08_22.edf']  (train 12 files)
+  fold 3: test=['chb08_13.edf', 'chb08_19.edf', 'chb08_20.edf', 'chb08_22.edf']  val=['chb08_21.edf', 'chb08_23.edf', 'chb08_24.edf', 'chb08_29.edf']  (train 12 files)
+  fold 4: test=['chb08_21.edf', 'chb08_23.edf', 'chb08_24.edf', 'chb08_29.edf']  val=['chb08_02.edf', 'chb08_03.edf', 'chb08_04.edf', 'chb08_10.edf']  (train 12 files)
+
+=== fold 0 (test seizure chb08_02.edf) train dist [4539, 201, 94, 209] -> balanced [201, 201, 94, 201]
+
+=== fold 1 (test seizure chb08_05.edf) train dist [4518, 202, 98, 225] -> balanced [202, 202, 98, 202]
+
+=== fold 2 (test seizure chb08_11.edf) train dist [4521, 202, 101, 219] -> balanced [202, 202, 101, 202]
+
+=== fold 3 (test seizure chb08_13.edf) train dist [4550, 202, 85, 203] -> balanced [202, 202, 85, 202]
+
+=== fold 4 (test seizure chb08_21.edf) train dist [4552, 201, 84, 203] -> balanced [201, 201, 84, 201]
+
+========================================================================================================
+LOSO RESULTS  (5 folds; pooled over all test seizures per seed, mean +- SD over seeds; ens = one ensemble of the seeds)
+========================================================================================================
+
+[raw] seeds [42, 123, 2026]
+   thr    | strict sens        | +early-persist | FA/h          | early-pers FA | lead min (n detected/seed)
+   0.1    | 0.00+-0.00 (0.0/5) | 1.00 (+5.0)     | 0.79+-0.07   | 2.3           | nan (0.0)
+   0.2    | 0.73+-0.23 (3.7/5) | 0.93 (+1.0)     | 1.59+-0.13   | 1.0           | 15.3 (3.7)
+   0.3    | 0.87+-0.12 (4.3/5) | 0.93 (+0.3)     | 1.36+-0.13   | 0.0           | 15.0 (4.3)
+   0.4    | 0.87+-0.12 (4.3/5) | 0.93 (+0.3)     | 0.92+-0.22   | 0.0           | 13.9 (4.3)
+   0.5    | 0.80+-0.00 (4.0/5) | 0.80 (+0.0)     | 0.92+-0.13   | 0.0           | 14.1 (4.0)
+   0.6    | 0.67+-0.12 (3.3/5) | 0.67 (+0.0)     | 0.92+-0.04   | 0.0           | 13.5 (3.3)
+   0.7    | 0.40+-0.20 (2.0/5) | 0.40 (+0.0)     | 0.67+-0.22   | 0.0           | 15.3 (2.0)
+   0.8    | 0.27+-0.12 (1.3/5) | 0.27 (+0.0)     | 0.44+-0.06   | 0.0           | 14.9 (1.3)
+   0.9    | 0.13+-0.12 (0.7/5) | 0.13 (+0.0)     | 0.13+-0.06   | 0.0           | 5.3 (0.7)
+   val@0.25| 0.20+-0.00 (1.0/5) | 0.20 (+0.0)     | 0.23+-0.14   | 0.0           | 14.7 (1.0)
+   val@0.5| 0.27+-0.12 (1.3/5) | 0.27 (+0.0)     | 0.56+-0.22   | 0.0           | 16.4 (1.3)
+   val@1  | 0.60+-0.20 (3.0/5) | 0.67 (+0.3)     | 1.04+-0.22   | 0.0           | 14.9 (3.0)
+   3-class window macro-F1 at thr 0.5 (mean over folds, then seeds): 0.548 +- 0.016
+
+[ens] seeds [0]
+   thr    | strict sens        | +early-persist | FA/h          | early-pers FA | lead min (n detected/seed)
+   0.1    | 0.00+-0.00 (0.0/5) | 1.00 (+5.0)     | 0.88+-0.00   | 2.0           | nan (0.0)
+   0.2    | 0.80+-0.00 (4.0/5) | 1.00 (+1.0)     | 1.50+-0.00   | 0.0           | 13.6 (4.0)
+   0.3    | 0.60+-0.00 (3.0/5) | 0.80 (+1.0)     | 1.00+-0.00   | 1.0           | 15.7 (3.0)
+   0.4    | 0.80+-0.00 (4.0/5) | 0.80 (+0.0)     | 1.06+-0.00   | 1.0           | 11.3 (4.0)
+   0.5    | 0.80+-0.00 (4.0/5) | 0.80 (+0.0)     | 1.00+-0.00   | 1.0           | 12.7 (4.0)
+   0.6    | 0.40+-0.00 (2.0/5) | 0.40 (+0.0)     | 0.75+-0.00   | 0.0           | 17.1 (2.0)
+   0.7    | 0.20+-0.00 (1.0/5) | 0.20 (+0.0)     | 0.44+-0.00   | 0.0           | 14.6 (1.0)
+   0.8    | 0.20+-0.00 (1.0/5) | 0.20 (+0.0)     | 0.19+-0.00   | 0.0           | 6.9 (1.0)
+   0.9    | 0.00+-0.00 (0.0/5) | 0.00 (+0.0)     | 0.00+-0.00   | 0.0           | nan (0.0)
+   val@0.25| 0.20+-0.00 (1.0/5) | 0.20 (+0.0)     | 0.25+-0.00   | 0.0           | 14.6 (1.0)
+   val@0.5| 0.20+-0.00 (1.0/5) | 0.20 (+0.0)     | 0.56+-0.00   | 1.0           | 18.0 (1.0)
+   val@1  | 0.80+-0.00 (4.0/5) | 0.80 (+0.0)     | 1.13+-0.00   | 1.0           | 12.0 (4.0)
+   3-class window macro-F1 at thr 0.5 (mean over folds, then seeds): 0.563 +- 0.000
+
+[prior] seeds [42, 123, 2026]
+   thr    | strict sens        | +early-persist | FA/h          | early-pers FA | lead min (n detected/seed)
+   0.1    | 0.07+-0.12 (0.3/5) | 0.73 (+3.3)     | 0.71+-0.16   | 3.0           | 12.5 (0.3)
+   0.2    | 0.47+-0.23 (2.3/5) | 0.47 (+0.0)     | 0.65+-0.26   | 0.0           | 12.2 (2.3)
+   0.3    | 0.20+-0.00 (1.0/5) | 0.20 (+0.0)     | 0.38+-0.13   | 0.0           | 3.9 (1.0)
+   0.4    | 0.07+-0.12 (0.3/5) | 0.07 (+0.0)     | 0.13+-0.06   | 0.0           | 6.4 (0.3)
+   0.5    | 0.00+-0.00 (0.0/5) | 0.00 (+0.0)     | 0.06+-0.00   | 0.0           | nan (0.0)
+   0.6    | 0.00+-0.00 (0.0/5) | 0.00 (+0.0)     | 0.02+-0.04   | 0.0           | nan (0.0)
+   0.7    | 0.00+-0.00 (0.0/5) | 0.00 (+0.0)     | 0.02+-0.04   | 0.0           | nan (0.0)
+   0.8    | 0.00+-0.00 (0.0/5) | 0.00 (+0.0)     | 0.02+-0.04   | 0.0           | nan (0.0)
+   0.9    | 0.00+-0.00 (0.0/5) | 0.00 (+0.0)     | 0.02+-0.04   | 0.0           | nan (0.0)
+   val@0.25| 0.13+-0.12 (0.7/5) | 0.13 (+0.0)     | 0.21+-0.19   | 0.0           | 11.7 (0.7)
+   val@0.5| 0.20+-0.00 (1.0/5) | 0.20 (+0.0)     | 0.31+-0.13   | 0.0           | 13.1 (1.0)
+   val@1  | 0.27+-0.12 (1.3/5) | 0.40 (+0.7)     | 0.48+-0.19   | 0.3           | 13.7 (1.3)
+   3-class window macro-F1 at thr 0.5 (mean over folds, then seeds): 0.529 +- 0.028
+
+   val@X rows: per-fold threshold chosen on that fold's VALIDATION predictions for a budget of X false alarms/h, frozen before test. Chosen thresholds [raw]:
+     val@0.25: fold0: [0.7, 0.9, 0.9]  fold1: [0.8, 0.8, 0.8]  fold2: [0.8, 0.8, 0.7]  fold3: [0.8, 0.9, 0.8]  fold4: [0.9, 0.9, 0.9]
+     val@0.5: fold0: [0.7, 0.8, 0.8]  fold1: [0.7, 0.7, 0.5]  fold2: [0.8, 0.7, 0.7]  fold3: [0.7, 0.9, 0.8]  fold4: [0.7, 0.8, 0.8]
+     val@1: fold0: [0.6, 0.7, 0.6]  fold1: [0.6, 0.6, 0.5]  fold2: [0.6, 0.3, 0.6]  fold3: [0.7, 0.1, 0.2]  fold4: [0.6, 0.6, 0.6]
+
+Per-seizure outcomes (strict rule): hit / early-persisting / miss over seeds; leads in minutes:
+   [raw thr 0.5] chb08_02.edf: hit 3 / early-pers. 0 / miss 0   leads [19.4, 15.9, 16.5]
+   [raw thr 0.5] chb08_05.edf: hit 3 / early-pers. 0 / miss 0   leads [15.2, 15.3, 18.0]
+   [raw thr 0.5] chb08_11.edf: hit 0 / early-pers. 0 / miss 3   leads []
+   [raw thr 0.5] chb08_13.edf: hit 3 / early-pers. 0 / miss 0   leads [13.2, 18.4, 13.8]
+   [raw thr 0.5] chb08_21.edf: hit 3 / early-pers. 0 / miss 0   leads [3.9, 3.8, 16.4]
+   [raw val@0.25] chb08_02.edf: hit 0 / early-pers. 0 / miss 3   leads []
+   [raw val@0.25] chb08_05.edf: hit 3 / early-pers. 0 / miss 0   leads [16.0, 14.1, 14.0]
+   [raw val@0.25] chb08_11.edf: hit 0 / early-pers. 0 / miss 3   leads []
+   [raw val@0.25] chb08_13.edf: hit 0 / early-pers. 0 / miss 3   leads []
+   [raw val@0.25] chb08_21.edf: hit 0 / early-pers. 0 / miss 3   leads []
+   [raw val@0.5] chb08_02.edf: hit 1 / early-pers. 0 / miss 2   leads [15.5]
+   [raw val@0.5] chb08_05.edf: hit 3 / early-pers. 0 / miss 0   leads [17.4, 15.2, 18.0]
+   [raw val@0.5] chb08_11.edf: hit 0 / early-pers. 0 / miss 3   leads []
+   [raw val@0.5] chb08_13.edf: hit 0 / early-pers. 0 / miss 3   leads []
+   [raw val@0.5] chb08_21.edf: hit 0 / early-pers. 0 / miss 3   leads []
+   [raw val@1] chb08_02.edf: hit 3 / early-pers. 0 / miss 0   leads [12.7, 15.0, 15.9]
+   [raw val@1] chb08_05.edf: hit 3 / early-pers. 0 / miss 0   leads [17.6, 15.2, 18.0]
+   [raw val@1] chb08_11.edf: hit 1 / early-pers. 0 / miss 2   leads [10.2]
+   [raw val@1] chb08_13.edf: hit 1 / early-pers. 1 / miss 1   leads [18.5]
+   [raw val@1] chb08_21.edf: hit 1 / early-pers. 0 / miss 2   leads [12.0]
+   [ens thr 0.5] chb08_02.edf: hit 1 / early-pers. 0 / miss 0   leads [15.9]
+   [ens thr 0.5] chb08_05.edf: hit 1 / early-pers. 0 / miss 0   leads [18.0]
+   [ens thr 0.5] chb08_11.edf: hit 0 / early-pers. 0 / miss 1   leads []
+   [ens thr 0.5] chb08_13.edf: hit 1 / early-pers. 0 / miss 0   leads [13.1]
+   [ens thr 0.5] chb08_21.edf: hit 1 / early-pers. 0 / miss 0   leads [3.9]
+   [ens val@0.25] chb08_02.edf: hit 0 / early-pers. 0 / miss 1   leads []
+   [ens val@0.25] chb08_05.edf: hit 1 / early-pers. 0 / miss 0   leads [14.6]
+   [ens val@0.25] chb08_11.edf: hit 0 / early-pers. 0 / miss 1   leads []
+   [ens val@0.25] chb08_13.edf: hit 0 / early-pers. 0 / miss 1   leads []
+   [ens val@0.25] chb08_21.edf: hit 0 / early-pers. 0 / miss 1   leads []
+   [ens val@0.5] chb08_02.edf: hit 0 / early-pers. 0 / miss 1   leads []
+   [ens val@0.5] chb08_05.edf: hit 1 / early-pers. 0 / miss 0   leads [18.0]
+   [ens val@0.5] chb08_11.edf: hit 0 / early-pers. 0 / miss 1   leads []
+   [ens val@0.5] chb08_13.edf: hit 0 / early-pers. 0 / miss 1   leads []
+   [ens val@0.5] chb08_21.edf: hit 0 / early-pers. 0 / miss 1   leads []
+   [ens val@1] chb08_02.edf: hit 1 / early-pers. 0 / miss 0   leads [15.9]
+   [ens val@1] chb08_05.edf: hit 1 / early-pers. 0 / miss 0   leads [18.0]
+   [ens val@1] chb08_11.edf: hit 1 / early-pers. 0 / miss 0   leads [10.0]
+   [ens val@1] chb08_13.edf: hit 0 / early-pers. 0 / miss 1   leads []
+   [ens val@1] chb08_21.edf: hit 1 / early-pers. 0 / miss 0   leads [3.9]
+
+False alarms at thr 0.5 [raw]: same time in several seeds = systematic, not seed noise
+   chb08_02.edf t~  9 min  seeds [42, 123, 2026]  -36 min vs nearest onset
+   chb08_05.edf t~ 15 min  seeds [123]  -33 min vs nearest onset
+   chb08_05.edf t~ 19 min  seeds [42]  -29 min vs nearest onset
+   chb08_05.edf t~ 24 min  seeds [2026]  -24 min vs nearest onset
+   chb08_10.edf t~ 13 min  seeds [42]  no seizure in file
+   chb08_10.edf t~ 22 min  seeds [123]  no seizure in file
+   chb08_10.edf t~ 27 min  seeds [2026]  no seizure in file
+   chb08_10.edf t~ 54 min  seeds [123]  no seizure in file
+   chb08_11.edf t~  5 min  seeds [123]  -45 min vs nearest onset
+   chb08_11.edf t~ 14 min  seeds [42]  -36 min vs nearest onset
+   chb08_12.edf t~ 11 min  seeds [2026]  no seizure in file
+   chb08_12.edf t~ 12 min  seeds [123]  no seizure in file
+   chb08_12.edf t~ 22 min  seeds [2026]  no seizure in file
+   chb08_12.edf t~ 25 min  seeds [42]  no seizure in file
+   chb08_12.edf t~ 29 min  seeds [123]  no seizure in file
+   chb08_12.edf t~ 40 min  seeds [2026]  no seizure in file
+   chb08_12.edf t~ 52 min  seeds [42]  no seizure in file
+   chb08_12.edf t~ 53 min  seeds [2026]  no seizure in file
+   chb08_12.edf t~ 55 min  seeds [123]  no seizure in file
+   chb08_13.edf t~  4 min  seeds [2026]  -36 min vs nearest onset
+   chb08_13.edf t~  6 min  seeds [123]  -34 min vs nearest onset
+   chb08_13.edf t~ 13 min  seeds [42]  -27 min vs nearest onset
+   chb08_14.edf t~ 44 min  seeds [123]  no seizure in file
+   chb08_15.edf t~  6 min  seeds [123]  no seizure in file
+   chb08_15.edf t~ 11 min  seeds [2026]  no seizure in file
+   chb08_20.edf t~ 32 min  seeds [42]  no seizure in file
+   chb08_20.edf t~ 34 min  seeds [123, 2026]  no seizure in file
+   chb08_20.edf t~ 50 min  seeds [2026]  no seizure in file
+   chb08_22.edf t~ 34 min  seeds [42]  no seizure in file
+   chb08_24.edf t~ 12 min  seeds [2026]  no seizure in file
+   chb08_24.edf t~ 13 min  seeds [42]  no seizure in file
+   chb08_24.edf t~ 18 min  seeds [123]  no seizure in file
+   chb08_24.edf t~ 37 min  seeds [42, 123]  no seizure in file
+   chb08_24.edf t~ 50 min  seeds [42]  no seizure in file
+   chb08_24.edf t~ 51 min  seeds [123]  no seizure in file
+   chb08_29.edf t~  5 min  seeds [2026]  no seizure in file
+   chb08_29.edf t~  6 min  seeds [123]  no seizure in file
+   chb08_29.edf t~ 26 min  seeds [42]  no seizure in file
+   chb08_29.edf t~ 28 min  seeds [123]  no seizure in file
+   chb08_29.edf t~ 50 min  seeds [42]  no seizure in file
+
+Saved loso_summary.csv, loso_events.json (alarm timestamps), README.txt in results/loso_chb08_common0810
+
+[threshold analysis] chb08: 5 folds, seeds [42, 123, 2026], thresholds [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9], smooth_k=3 persist_n=1 SOP=20 min SPH=0 min ctx_zones=on
+  thr 0.10: sens 0.00+-0.00 (0.0/5)  FA/h 0.79+-0.07  lead n/a min  chance 0.23
+  thr 0.20: sens 0.73+-0.23 (3.7/5)  FA/h 1.59+-0.13  lead 15.3 min  chance 0.41
+  thr 0.30: sens 0.87+-0.12 (4.3/5)  FA/h 1.36+-0.13  lead 15.0 min  chance 0.36
+  thr 0.40: sens 0.87+-0.12 (4.3/5)  FA/h 0.92+-0.22  lead 13.9 min  chance 0.26
+  thr 0.50: sens 0.80+-0.00 (4.0/5)  FA/h 0.92+-0.13  lead 14.1 min  chance 0.26
+  thr 0.60: sens 0.67+-0.12 (3.3/5)  FA/h 0.92+-0.04  lead 13.5 min  chance 0.26
+  thr 0.70: sens 0.40+-0.20 (2.0/5)  FA/h 0.67+-0.22  lead 15.3 min  chance 0.20
+  thr 0.80: sens 0.27+-0.12 (1.3/5)  FA/h 0.44+-0.06  lead 14.9 min  chance 0.14
+  thr 0.90: sens 0.13+-0.12 (0.7/5)  FA/h 0.13+-0.06  lead 5.3 min  chance 0.04
+[threshold analysis] outputs -> results/loso_chb08_common0810\threshold_analysis  (README.md, fig_*.png, *.csv); confusion matrices also in results/loso_chb08_common0810\README.txt

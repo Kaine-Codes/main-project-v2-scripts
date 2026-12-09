@@ -13,10 +13,10 @@ What it does
 Safe to stop with Ctrl+C and run again: verified files are skipped, partial files resume.
 Only the Python standard library is used (no pip install needed).
 
-Examples (PowerShell, inside "CHB DATASET"):
+Examples (PowerShell):
+    python download_chbmit.py                              # downloads PATIENTS into DEST (set at the top of the file)
     python download_chbmit.py --check_only                 # report what is missing/corrupt, download nothing
-    python download_chbmit.py --patients chb10             # fix one patient first
-    python download_chbmit.py                              # everything (~42.6 GB)
+    python download_chbmit.py --patients chb10             # override the list from the command line
 """
 import argparse
 import hashlib
@@ -32,6 +32,11 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 BASE_URL = "https://physionet.org/files/chbmit/1.0.0/"
 CHUNK = 1 << 20
 CACHE_NAME = ".verified_sha256.json"   # remembers files already verified (by size + mtime) so reruns are fast
+
+# ---- EDIT THESE: which patients to download, and where ----
+# Each goes into DEST/<patient>/ (folder reused if it exists, created if not). [] = whole dataset.
+PATIENTS = ["chb08", "chb10"]
+DEST = r"D:\main_project\ic_project\ecg_data_folder"
 
 
 def sha256_of(path):
@@ -103,9 +108,9 @@ def download_one(rel, expected, dest, base_url, retries, timeout):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--dest", default=".", help='target folder (default: current folder, i.e. "CHB DATASET")')
-    ap.add_argument("--patients", nargs="+", default=None,
-                    help="only these patient folders, e.g. chb10 chb08 (default: whole dataset incl. top-level files)")
+    ap.add_argument("--dest", default=DEST, help="target folder (default: DEST at the top of this file)")
+    ap.add_argument("--patients", nargs="+", default=PATIENTS or None,
+                    help="only these patient folders, e.g. chb10 chb08 (default: PATIENTS at the top of this file)")
     ap.add_argument("--workers", type=int, default=4, help="parallel downloads (default 4; keep it modest)")
     ap.add_argument("--retries", type=int, default=5)
     ap.add_argument("--timeout", type=float, default=60.0, help="seconds without data before a retry")
